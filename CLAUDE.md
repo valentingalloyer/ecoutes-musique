@@ -43,3 +43,7 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 - `npm start` : serveur local
 - `npm test -- --watch=false` : tests
 - `npm run build` : build de production
+
+## Déploiement
+
+Chaque envoi sur `main` lance `.github/workflows/deployer.yml` : tests, build, puis publication sur GitHub Pages. Ne jamais envoyer (`git push`) sans accord explicite.
