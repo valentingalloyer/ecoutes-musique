@@ -2,21 +2,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.categories {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.categories button {
-  flex: 1;
-  max-width: 10rem;
-}
-
-.categories [aria-pressed='true'] {
-  background: var(--accent);
-  color: Canvas;
-}
-
 ol {
   padding: 0;
   list-style: none;

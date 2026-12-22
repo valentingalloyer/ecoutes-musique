@@ -12,7 +12,7 @@
     }
   </p>
 
-  <div class="categories" role="group" aria-label="Type de classement">
+  <div class="bascule" role="group" aria-label="Type de classement">
     @for (c of categories; track c.id) {
       <button type="button" [attr.aria-pressed]="categorie() === c.id" (click)="choisir(c.id)">
         {{ c.nom }}

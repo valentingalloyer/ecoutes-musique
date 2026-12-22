@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { Import } from './pages/import/import';
+import { Temps } from './pages/temps/temps';
 import { TopsPage } from './pages/tops/tops';
 import { compterEcoutes } from './stockage/stockage';
 
@@ -17,5 +18,6 @@ async function avecEcoutes() {
 export const routes: Routes = [
   { path: 'import', component: Import },
   { path: 'tops', component: TopsPage, canActivate: [avecEcoutes] },
+  { path: 'temps', component: Temps, canActivate: [avecEcoutes] },
   { path: '**', redirectTo: 'tops' },
 ];

@@ -1,0 +1,165 @@
+<h2>Mon temps d'écoute</h2>
+
+@if (donnees.erreur()) {
+  <p>Vos écoutes n'ont pas pu être lues. Rechargez la page.</p>
+} @else if (activite(); as a) {
+  <app-filtres />
+
+  <dl class="chiffres">
+    @if (a.dureeMs) {
+      <div>
+        <dt>Temps d'écoute</dt>
+        <dd>{{ formaterDuree(a.dureeMs) }}</dd>
+      </div>
+    }
+    <div>
+      <dt>Écoutes</dt>
+      <dd>{{ a.ecoutes | number }}</dd>
+    </div>
+    <div>
+      <dt>Jours avec musique</dt>
+      <dd>{{ a.jours.size | number }}</dd>
+    </div>
+  </dl>
+
+  @if (a.sansDuree) {
+    <p class="note">
+      @if (a.dureeMs) {
+        Le temps ne couvre pas {{ a.sansDuree | number }} écoutes YouTube Music, dont la durée est
+        inconnue.
+      } @else {
+        YouTube Music ne fournit pas la durée : les graphiques montrent le nombre d'écoutes.
+      }
+    </p>
+  }
+
+  @if (a.dureeMs) {
+    <div class="bascule" role="group" aria-label="Mesure affichée">
+      <button
+        type="button"
+        [attr.aria-pressed]="unite() === 'temps'"
+        (click)="choisirUnite('temps')"
+      >
+        Temps
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="unite() === 'ecoutes'"
+        (click)="choisirUnite('ecoutes')"
+      >
+        Écoutes
+      </button>
+    </div>
+  }
+
+  @if (!a.jours.size) {
+    <p>Aucune écoute sur cette période.</p>
+  } @else {
+    <h3>Évolution</h3>
+    <ul class="barres">
+      @for (t of tranches(); track t.nom) {
+        <li>
+          <span>{{ t.nom }}</span>
+          <span class="piste" aria-hidden="true">
+            <span class="barre" [style.width.%]="t.pourcent"></span>
+          </span>
+          <span class="valeur">{{ t.texte }}</span>
+        </li>
+      }
+    </ul>
+
+    @if (calendrier(); as c) {
+      <div class="titre">
+        <h3>Calendrier {{ annee() }}</h3>
+        @if (annees().length > 1) {
+          <button
+            type="button"
+            aria-label="Année précédente"
+            [disabled]="annee() === annees()[0]"
+            (click)="changerAnnee(-1)"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            aria-label="Année suivante"
+            [disabled]="annee() === annees().at(-1)"
+            (click)="changerAnnee(1)"
+          >
+            ›
+          </button>
+        }
+      </div>
+      <div>
+        <p class="detail">{{ detailJour() || 'Survolez ou touchez un jour pour le détail.' }}</p>
+        <div
+          class="calendrier"
+          (pointerover)="detailJour.set(texteCase($event) ?? detailJour())"
+          (pointerleave)="detailJour.set('')"
+        >
+          @for (m of c.mois; track m.nom) {
+            <section>
+              <h4>{{ m.nom }}</h4>
+              <ol>
+                @for (j of m.jours; track j.numero) {
+                  <li
+                    [attr.data-niveau]="j.niveau"
+                    [style.grid-column-start]="$first ? m.decalage + 1 : null"
+                  >
+                    <span class="cache">{{ j.texte }}</span>
+                  </li>
+                }
+              </ol>
+            </section>
+          }
+        </div>
+      </div>
+      <ul class="legende" aria-label="Légende du calendrier">
+        @for (l of c.legende; track l.niveau) {
+          <li><span [attr.data-niveau]="l.niveau"></span>{{ l.texte }}</li>
+        }
+      </ul>
+    }
+
+    <h3>Jour et heure</h3>
+    <div>
+      <p class="detail">{{ detailHeure() || 'Survolez ou touchez une case pour le détail.' }}</p>
+      <table
+        (pointerover)="detailHeure.set(texteCase($event) ?? detailHeure())"
+        (pointerleave)="detailHeure.set('')"
+      >
+        <thead>
+          <tr>
+            <th><span class="cache">Jour</span></th>
+            @for (h of heuresReperes; track h) {
+              <th colspan="3" scope="colgroup">{{ h }} h</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (ligne of carte().lignes; track ligne.nom) {
+            <tr>
+              <th scope="row">
+                <span aria-hidden="true">{{ joursCourts[$index] }}</span>
+                <span class="cache">{{ ligne.nom }}</span>
+              </th>
+              @for (h of ligne.heures; track $index) {
+                <td [attr.data-niveau]="h.niveau">
+                  <span class="cache">{{ h.texte }}</span>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <ul class="legende" aria-label="Légende de la carte jour et heure">
+      @for (l of carte().legende; track l.niveau) {
+        <li><span [attr.data-niveau]="l.niveau"></span>{{ l.texte }}</li>
+      }
+    </ul>
+    <p class="note">Total de la période, à l'heure de cet appareil.</p>
+  }
+} @else {
+  <p>Chargement de vos écoutes…</p>
+}
