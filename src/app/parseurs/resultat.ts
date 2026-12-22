@@ -3,7 +3,7 @@ import type { Ecoute } from '../modele/ecoute';
 /** Ce que renvoie chaque parseur pour un fichier. */
 export interface ResultatParseur {
   ecoutes: Ecoute[];
-  /** Podcasts et livres audio. */
+  /** Podcasts, livres audio et vidéos YouTube ordinaires. */
   nonMusicales: number;
   /** Lignes sans titre ou sans artiste. */
   sansTitre: number;

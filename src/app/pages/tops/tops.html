@@ -6,8 +6,10 @@
   <app-filtres />
 
   <p class="total" aria-live="polite">
-    <strong>{{ t.ecoutes | number }}</strong> {{ t.ecoutes > 1 ? 'écoutes' : 'écoute' }} ·
-    <strong>{{ formaterDuree(t.dureeMs) }}</strong>
+    <strong>{{ t.ecoutes | number }}</strong> {{ t.ecoutes > 1 ? 'écoutes' : 'écoute' }}
+    @if (t.dureeMs) {
+      · <strong>{{ formaterDuree(t.dureeMs) }}</strong>
+    }
   </p>
 
   <div class="categories" role="group" aria-label="Type de classement">
@@ -30,11 +32,19 @@
         </span>
         <span class="valeur">
           {{ ligne.ecoutes | number }} {{ ligne.ecoutes > 1 ? 'écoutes' : 'écoute' }}
-          <small>{{ formaterDuree(ligne.dureeMs) }}</small>
+          @if (ligne.dureeMs) {
+            <small>{{ formaterDuree(ligne.dureeMs) }}</small>
+          }
         </span>
       </li>
     } @empty {
-      <li>Aucune écoute sur cette période.</li>
+      <li>
+        @if (t.ecoutes) {
+          YouTube Music ne fournit pas les albums.
+        } @else {
+          Aucune écoute sur cette période.
+        }
+      </li>
     }
   </ol>
 

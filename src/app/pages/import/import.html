@@ -2,12 +2,12 @@
 <p>Vos données restent sur cet appareil.</p>
 
 <label class="depot" [class.survol]="survol()" [class.inactif]="enCours()">
-  <strong>Déposez ici votre export Spotify</strong>
-  <span>ou touchez pour choisir le ZIP ou les fichiers JSON</span>
+  <strong>Déposez ici votre export Spotify ou YouTube Music</strong>
+  <span>ou touchez pour choisir le ZIP, ou les fichiers JSON ou HTML</span>
   <input
     #champ
     type="file"
-    accept=".zip,.json"
+    accept=".zip,.json,.html"
     multiple
     [disabled]="enCours()"
     (change)="choisir(champ)"
@@ -85,5 +85,21 @@
     <li>Demandez l'« historique de streaming étendu », pas les données de compte.</li>
     <li>Confirmez depuis l'e-mail reçu. L'export peut mettre plusieurs semaines à arriver.</li>
     <li>Déposez ici le ZIP tel quel, et gardez-le en lieu sûr.</li>
+  </ol>
+</details>
+
+<details>
+  <summary>Comment obtenir mon export YouTube Music ?</summary>
+  <ol>
+    <li>
+      Ouvrez
+      <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer"
+        >Google Takeout</a
+      >
+      et ne cochez que « YouTube et YouTube Music ».
+    </li>
+    <li>Dans la liste des données incluses, ne gardez que l'historique.</li>
+    <li>Dans les formats, choisissez JSON pour l'historique. Le HTML fonctionne aussi.</li>
+    <li>Déposez ici le ZIP reçu. YouTube ne fournit pas la durée des écoutes.</li>
   </ol>
 </details>

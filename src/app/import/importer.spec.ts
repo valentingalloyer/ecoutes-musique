@@ -64,13 +64,32 @@ describe('importerFichiers', () => {
     );
     expect(bilan.nouvelles).toBeGreaterThan(80);
     expect(Object.fromEntries(bilan.erreurs.map((e) => [e.fichier, e.message]))).toEqual({
-      'notes.txt': expect.stringContaining('ZIP ou JSON'),
+      'notes.txt': expect.stringContaining('ZIP, JSON ou HTML'),
       'casse.zip': expect.stringContaining('abîmé'),
       'autre.zip': expect.stringContaining('ne contient pas'),
       'simple.zip': expect.stringContaining('étendu'),
       'casse.json': expect.stringContaining('abîmé'),
       'Streaming_History_Video_2020.json': expect.stringContaining('vidéos'),
     });
+  });
+
+  it('trouve l’historique YouTube dans un Takeout, sans celui des recherches', async () => {
+    const ligne = {
+      header: 'YouTube Music',
+      title: 'Watched Nuit perdue',
+      titleUrl: 'https://music.youtube.com/watch?v=demo',
+      subtitles: [{ name: 'Groupe Fictif - Topic' }],
+      time: '2023-01-05T17:22:31.456Z',
+    };
+    const takeout = zip({
+      'Takeout/YouTube et YouTube Music/historique/watch-history.json': JSON.stringify([ligne]),
+      'Takeout/YouTube et YouTube Music/historique/search-history.json': 'à ne pas lire',
+      'Takeout/YouTube et YouTube Music/playlists/a.csv': 'à ne pas lire',
+      'Takeout/archive_browser.html': 'à ne pas lire',
+    });
+    const bilan = await importerFichiers([fichier('takeout.zip', takeout)], rien);
+    expect(bilan).toMatchObject({ nouvelles: 1, erreurs: [] });
+    expect((await lireEcoutes())[0].source).toBe('youtube-music');
   });
 
   it('remplace les données fictives par les vraies, jamais par un fichier refusé', async () => {

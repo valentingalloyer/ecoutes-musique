@@ -1,5 +1,6 @@
 import { genererDemo } from '../demo/generateur';
 import { ErreurFormat } from '../parseurs/resultat';
+import { parserFichier } from '../parseurs/parseur';
 import { parserSpotify } from '../parseurs/spotify';
 import { ajouterEcoutes, effacerDemo } from '../stockage/stockage';
 import { trouverHistoriques, type Historique } from './lire-fichiers';
@@ -48,7 +49,7 @@ export async function importerFichiers(
   for (const [i, historique] of historiques.entries()) {
     progression(i, historiques.length);
     try {
-      const { ecoutes, ...ecartees } = parserSpotify(await historique.lire());
+      const { ecoutes, ...ecartees } = parserFichier(historique.nom, await historique.lire());
       // De vraies écoutes ne doivent jamais se mélanger aux données fictives.
       if (ecoutes.length) await effacerDemo();
       const nouvelles = await ajouterEcoutes(ecoutes);

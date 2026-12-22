@@ -21,14 +21,14 @@ export function parserSpotify(contenu: string): ResultatParseur {
     throw new ErreurFormat('Ce fichier est abîmé ou incomplet.');
   }
   if (!Array.isArray(lignes)) {
-    throw new ErreurFormat("Ce fichier n'est pas un historique d'écoute Spotify.");
+    throw new ErreurFormat("Ce fichier n'est pas un historique Spotify ou YouTube Music.");
   }
   const premiere: unknown = lignes[0];
   if (estObjet(premiere) && !('ts' in premiere)) {
     throw new ErreurFormat(
       'endTime' in premiere
         ? "C'est l'export Spotify simple. Demandez à Spotify l'« historique de streaming étendu »."
-        : "Ce fichier n'est pas un historique d'écoute Spotify.",
+        : "Ce fichier n'est pas un historique Spotify ou YouTube Music.",
     );
   }
 

@@ -31,7 +31,7 @@ export class Import {
     return [
       { nom: 'Nouvelles écoutes', valeur: b.nouvelles, toujours: true },
       { nom: 'Doublons ignorés', valeur: b.doublons, toujours: false },
-      { nom: 'Podcasts et livres audio ignorés', valeur: b.nonMusicales, toujours: false },
+      { nom: 'Podcasts, livres audio et vidéos ignorés', valeur: b.nonMusicales, toujours: false },
       { nom: 'Sans titre ou sans artiste', valeur: b.sansTitre, toujours: false },
       { nom: 'Lignes illisibles', valeur: b.illisibles, toujours: false },
     ].filter((ligne) => ligne.toujours || ligne.valeur);

@@ -28,6 +28,7 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 - `ts` Spotify = fin d'écoute en UTC. Date affichée = début (`ts - ms_played`), en heure locale.
 - Identifiant = source + `ts` + URI + `ms_played` : réimporter ne crée pas de doublon.
 - Les données fictives ont `source: "demo"` et sont effacées au premier vrai import, jamais mélangées.
+- YouTube Music : ni durée ni album. Une écoute sans durée compte toujours, avec un temps nul. Les vidéos YouTube ordinaires sont ignorées. Une date HTML incomprise est comptée illisible, jamais devinée.
 - Un titre se regroupe par artiste + titre, pas par URI.
 - Obsession : au moins 15 écoutes en 30 jours, puis au plus 10 % de ce pic dans les 90 jours suivants.
 - Artiste oublié : au moins 50 écoutes, aucune dans les 12 mois avant la dernière écoute importée.
