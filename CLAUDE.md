@@ -48,3 +48,7 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 ## Déploiement
 
 Chaque envoi sur `main` lance `.github/workflows/deployer.yml` : tests, build, puis publication sur GitHub Pages. Ne jamais envoyer (`git push`) sans accord explicite.
+
+## À venir
+
+- Rattacher un groupe à un artiste (« Groupe A » compte comme « Artiste B ») : choix de l'utilisateur, enregistré sur l'appareil, appliqué au calcul et réversible, sans modifier les écoutes. À faire avant les artistes oubliés.
