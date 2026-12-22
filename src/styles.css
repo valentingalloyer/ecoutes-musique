@@ -67,3 +67,44 @@ button:disabled {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.classement {
+  padding: 0;
+  list-style: none;
+}
+
+.classement li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.classement .rang {
+  min-width: 2rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: right;
+}
+
+.classement .nom {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.classement .valeur {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.classement .rang,
+.classement .valeur {
+  font-variant-numeric: tabular-nums;
+}
+
+.classement small {
+  display: block;
+  opacity: 0.75;
+}

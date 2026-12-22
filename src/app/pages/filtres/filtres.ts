@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import type { ChoixPeriode } from '../../calculs/periode';
 import { Donnees } from '../../stockage/donnees';
 
@@ -8,6 +8,8 @@ import { Donnees } from '../../stockage/donnees';
   styleUrl: './filtres.css',
 })
 export class Filtres {
+  /** À `false` si le calcul a besoin de tout l'historique. */
+  readonly avecPeriode = input(true);
   protected readonly donnees = inject(Donnees);
   protected readonly choix = this.donnees.choixPeriode;
   protected readonly annees = computed(() => {

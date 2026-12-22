@@ -1,0 +1,37 @@
+<h2>Mes obsessions</h2>
+<p>
+  Les titres écoutés au moins 15 fois en 30 jours, puis presque plus dans les 90 jours suivants.
+</p>
+
+@if (donnees.erreur()) {
+  <p>Vos écoutes n'ont pas pu être lues. Rechargez la page.</p>
+} @else if (groupes(); as g) {
+  <app-filtres [avecPeriode]="false" />
+
+  @for (groupe of g; track groupe.nom) {
+    <h3>{{ groupe.nom }}</h3>
+    @if (!groupe.lignes[0].abandonnee) {
+      <p>En boucle il y a moins de 90 jours : l'avenir dira si vous vous en lassez.</p>
+    }
+    <ol class="classement">
+      @for (o of groupe.lignes; track o.cle) {
+        <li>
+          <span class="rang" aria-hidden="true">{{ $index + 1 }}</span>
+          <span class="nom">
+            {{ o.titre }}
+            <small>{{ o.artiste }}</small>
+            <small>Du {{ o.du | date: 'd MMM y' }} au {{ o.au | date: 'd MMM y' }}</small>
+          </span>
+          <span class="valeur">
+            {{ o.ecoutes | number }} écoutes
+            <small>jusqu'à {{ o.pic | number }} en 30 j</small>
+          </span>
+        </li>
+      }
+    </ol>
+  } @empty {
+    <p>Aucune obsession trouvée : vous variez les plaisirs !</p>
+  }
+} @else {
+  <p>Chargement de vos écoutes…</p>
+}

@@ -1,24 +1,26 @@
 <div class="filtres">
-  <label>
-    Période
-    <select #type (change)="changerType(type.value)">
-      <option value="tout" [selected]="choix().type === 'tout'">Depuis le début</option>
-      <option value="12-mois" [selected]="choix().type === '12-mois'">12 derniers mois</option>
-      @for (annee of annees(); track annee) {
-        <option [value]="annee" [selected]="choix().type === annee">{{ annee }}</option>
-      }
-      <option value="perso" [selected]="choix().type === 'perso'">Dates au choix</option>
-    </select>
-  </label>
-  @if (choix().type === 'perso') {
+  @if (avecPeriode()) {
     <label>
-      Du
-      <input #du type="date" [value]="choix().du" (change)="changerDate('du', du.value)" />
+      Période
+      <select #type (change)="changerType(type.value)">
+        <option value="tout" [selected]="choix().type === 'tout'">Depuis le début</option>
+        <option value="12-mois" [selected]="choix().type === '12-mois'">12 derniers mois</option>
+        @for (annee of annees(); track annee) {
+          <option [value]="annee" [selected]="choix().type === annee">{{ annee }}</option>
+        }
+        <option value="perso" [selected]="choix().type === 'perso'">Dates au choix</option>
+      </select>
     </label>
-    <label>
-      Au
-      <input #au type="date" [value]="choix().au" (change)="changerDate('au', au.value)" />
-    </label>
+    @if (choix().type === 'perso') {
+      <label>
+        Du
+        <input #du type="date" [value]="choix().du" (change)="changerDate('du', du.value)" />
+      </label>
+      <label>
+        Au
+        <input #au type="date" [value]="choix().au" (change)="changerDate('au', au.value)" />
+      </label>
+    }
   }
   <label>
     Compter à partir de (secondes)
