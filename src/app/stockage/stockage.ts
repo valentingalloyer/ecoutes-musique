@@ -60,3 +60,20 @@ export function effacerEcoutes(): Promise<void> {
     return () => undefined;
   });
 }
+
+const plageDemo = () => IDBKeyRange.bound('demo|', 'demo|\uffff');
+
+export function compterEcoutes(): Promise<{ total: number; demo: number }> {
+  return transaction('readonly', (magasin) => {
+    const total = magasin.count();
+    const demo = magasin.count(plageDemo());
+    return () => ({ total: total.result, demo: demo.result });
+  });
+}
+
+export function effacerDemo(): Promise<void> {
+  return transaction('readwrite', (magasin) => {
+    magasin.delete(plageDemo());
+    return () => undefined;
+  });
+}

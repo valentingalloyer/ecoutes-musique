@@ -1,6 +1,11 @@
 :root {
   color-scheme: light dark;
+  --accent: light-dark(#6d28d9, #b79cf7);
+  --fond-doux: light-dark(#f5f0ff, #241c36);
+  --bordure: light-dark(#d9d5e0, #45404f);
+  --erreur: light-dark(#b3261e, #ffb4ab);
   font-family: system-ui, sans-serif;
+  line-height: 1.5;
 }
 
 body {
@@ -11,4 +16,29 @@ main {
   max-width: 60rem;
   margin: 0 auto;
   padding: 1rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }

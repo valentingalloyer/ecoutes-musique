@@ -1,0 +1,58 @@
+.depot {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--accent);
+  border-radius: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.depot:hover,
+.depot.survol {
+  background: var(--fond-doux);
+}
+
+.depot.inactif {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+input {
+  max-width: 100%;
+  margin-top: 0.5rem;
+  font: inherit;
+}
+
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.erreur {
+  color: var(--erreur);
+  overflow-wrap: anywhere;
+}
+
+details {
+  margin-top: 2rem;
+}
+
+summary {
+  padding: 0.5rem 0;
+  cursor: pointer;
+}

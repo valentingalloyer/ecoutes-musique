@@ -47,6 +47,7 @@ Thumbs.db
 /donnees-perso/
 *.zip
 Streaming_History*
+endsong_*.json
 StreamingHistory*
 Spotify Extended Streaming History/
 Takeout*

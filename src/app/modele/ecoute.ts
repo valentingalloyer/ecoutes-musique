@@ -2,7 +2,8 @@
 export interface Ecoute {
   /** Identifiant stable : réimporter la même écoute redonne le même. */
   id: string;
-  source: 'spotify' | 'youtube-music';
+  /** `demo` : données fictives, remplacées au premier vrai import. */
+  source: 'spotify' | 'youtube-music' | 'demo';
   /** Fin d'écoute, en millisecondes UTC. */
   fin: number;
   /** `null` si la source ne donne pas la durée. */

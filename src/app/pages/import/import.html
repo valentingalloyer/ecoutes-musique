@@ -1,0 +1,87 @@
+<h2>Importer mes écoutes</h2>
+
+<label class="depot" [class.survol]="survol()" [class.inactif]="enCours()">
+  <strong>Déposez ici votre export Spotify</strong>
+  <span>ou touchez pour choisir le ZIP ou les fichiers JSON</span>
+  <input
+    #champ
+    type="file"
+    accept=".zip,.json"
+    multiple
+    [disabled]="enCours()"
+    (change)="choisir(champ)"
+  />
+</label>
+
+<div aria-live="polite">
+  @if (enCours()) {
+    @if (progression(); as p) {
+      <p>Import du fichier {{ p.fait + 1 }} sur {{ p.total }}…</p>
+      <progress aria-label="Progression de l'import" [value]="p.fait" [max]="p.total"></progress>
+    } @else {
+      <p>Préparation…</p>
+      <progress aria-label="Progression de l'import"></progress>
+    }
+  }
+
+  @if (erreur(); as message) {
+    <p class="erreur">{{ message }}</p>
+  }
+
+  @if (bilan(); as b) {
+    <h3>Bilan de l'import</h3>
+    <dl>
+      @for (ligne of lignesBilan(); track ligne.nom) {
+        <div>
+          <dt>{{ ligne.nom }}</dt>
+          <dd>{{ ligne.valeur | number }}</dd>
+        </div>
+      }
+    </dl>
+    @if (b.erreurs.length) {
+      <h3>Fichiers non importés</h3>
+      <ul class="erreur">
+        @for (e of b.erreurs; track $index) {
+          <li>
+            <strong>{{ e.fichier }}</strong> : {{ e.message }}
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>
+
+@if (nombre(); as n) {
+  @if (n.total) {
+    <h3>Sur cet appareil</h3>
+    <p>
+      {{ n.total | number }} {{ n.total > 1 ? 'écoutes enregistrées' : 'écoute enregistrée' }}.
+      @if (n.demo) {
+        Ce sont des données fictives : elles disparaîtront dès votre premier import.
+      }
+    </p>
+    <button type="button" [disabled]="enCours()" (click)="toutEffacer()">Tout effacer</button>
+  } @else {
+    <p>
+      Pas encore d'export ?
+      <button type="button" [disabled]="enCours()" (click)="importer('demo')">
+        Essayer avec des données fictives
+      </button>
+    </p>
+  }
+}
+
+<details>
+  <summary>Comment obtenir mon export Spotify ?</summary>
+  <ol>
+    <li>
+      Ouvrez la page
+      <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener noreferrer"
+        >Confidentialité de votre compte Spotify</a
+      >.
+    </li>
+    <li>Demandez l'« historique de streaming étendu », pas les données de compte.</li>
+    <li>Confirmez depuis l'e-mail reçu. L'export peut mettre plusieurs semaines à arriver.</li>
+    <li>Déposez ici le ZIP tel quel, et gardez-le en lieu sûr.</li>
+  </ol>
+</details>
