@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { Import } from './pages/import/import';
 import { Obsessions } from './pages/obsessions/obsessions';
+import { OubliesPage } from './pages/oublies/oublies';
 import { Temps } from './pages/temps/temps';
 import { TopsPage } from './pages/tops/tops';
 import { compterEcoutes } from './stockage/stockage';
@@ -21,5 +22,6 @@ export const routes: Routes = [
   { path: 'tops', component: TopsPage, canActivate: [avecEcoutes] },
   { path: 'temps', component: Temps, canActivate: [avecEcoutes] },
   { path: 'obsessions', component: Obsessions, canActivate: [avecEcoutes] },
+  { path: 'oublies', component: OubliesPage, canActivate: [avecEcoutes] },
   { path: '**', redirectTo: 'tops' },
 ];

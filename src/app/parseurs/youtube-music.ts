@@ -1,4 +1,4 @@
-import type { Ecoute } from '../modele/ecoute';
+import { ARTISTE_INCONNU, type Ecoute } from '../modele/ecoute';
 import { ErreurFormat, type ResultatParseur } from './resultat';
 
 /** Ligne de l'historique, commune aux formats JSON et HTML. */
@@ -26,7 +26,7 @@ function convertir(lignes: Iterable<LigneYoutube>): ResultatParseur {
     // Chaînes générées par YouTube : « Artiste - Topic ».
     const nom = chaine.replace(/\s+-\s+(Topic|Thème)$/, '').trim();
     // « Release - Topic » : chaîne fourre-tout, YouTube n'y indique pas l'artiste.
-    const artiste = nom === 'Release' && nom !== chaine ? 'Artiste inconnu' : nom;
+    const artiste = nom === 'Release' && nom !== chaine ? ARTISTE_INCONNU : nom;
     // Un titre supprimé n'a plus que son adresse.
     if (!titre || /^https?:/.test(titre) || !artiste) {
       ecartees.sansTitre++;

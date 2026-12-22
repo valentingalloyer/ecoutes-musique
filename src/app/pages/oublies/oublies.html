@@ -1,0 +1,34 @@
+<h2>Mes artistes oubliés</h2>
+<p>
+  Écoutés au moins 50 fois, mais plus du tout dans les 12 mois avant votre dernière écoute importée.
+</p>
+
+@if (donnees.erreur()) {
+  <p>Vos écoutes n'ont pas pu être lues. Rechargez la page.</p>
+} @else if (oublies(); as o) {
+  @if (o.assezDeRecul) {
+    <app-filtres [avecPeriode]="false" />
+    <ol class="classement">
+      @for (a of o.artistes; track a.artiste) {
+        <li>
+          <span class="rang" aria-hidden="true">{{ $index + 1 }}</span>
+          <span class="nom">
+            {{ a.artiste }}
+            <small>Dernière écoute le {{ a.derniere | date: 'd MMMM y' }}</small>
+          </span>
+          <span class="valeur">{{ a.ecoutes | number }} écoutes</span>
+        </li>
+      } @empty {
+        <li>Aucun artiste oublié : vous êtes fidèle !</li>
+      }
+    </ol>
+  } @else {
+    <p>
+      Il faut plus de 12 mois d'historique, et le vôtre est plus court.
+      <a routerLink="/import">Importez un export plus ancien</a> pour retrouver vos artistes
+      oubliés.
+    </p>
+  }
+} @else {
+  <p>Chargement de vos écoutes…</p>
+}

@@ -18,3 +18,6 @@ export interface Ecoute {
   passee: boolean | null;
   horsLigne: boolean | null;
 }
+
+/** Nom affiché quand la source n'indique pas l'artiste. */
+export const ARTISTE_INCONNU = 'Artiste inconnu';
