@@ -24,7 +24,9 @@ function convertir(lignes: Iterable<LigneYoutube>): ResultatParseur {
       continue;
     }
     // Chaînes générées par YouTube : « Artiste - Topic ».
-    const artiste = chaine.replace(/\s+-\s+(Topic|Thème)$/, '').trim();
+    const nom = chaine.replace(/\s+-\s+(Topic|Thème)$/, '').trim();
+    // « Release - Topic » : chaîne fourre-tout, YouTube n'y indique pas l'artiste.
+    const artiste = nom === 'Release' && nom !== chaine ? 'Artiste inconnu' : nom;
     // Un titre supprimé n'a plus que son adresse.
     if (!titre || /^https?:/.test(titre) || !artiste) {
       ecartees.sansTitre++;

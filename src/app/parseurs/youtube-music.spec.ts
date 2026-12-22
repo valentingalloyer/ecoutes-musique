@@ -54,6 +54,12 @@ describe('YouTube Music', () => {
     expect([ecoute.titre, ecoute.artiste]).toEqual(['Topic - Live', 'Groupe Fictif']);
   });
 
+  it('ne prend pas la chaîne fourre-tout « Release » pour un artiste', () => {
+    const artiste = (name: string) => json({ ...LIGNE, subtitles: [{ name }] }).ecoutes[0].artiste;
+    expect(artiste('Release - Topic')).toBe('Artiste inconnu');
+    expect(artiste('Release')).toBe('Release');
+  });
+
   it('écarte vidéos ordinaires, titres supprimés et dates illisibles', () => {
     const attendu = { nonMusicales: 1, sansTitre: 2, illisibles: 1 };
     const { ecoutes, ...ecartees } = json(
