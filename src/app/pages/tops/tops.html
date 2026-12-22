@@ -1,0 +1,46 @@
+<h2>Mes tops</h2>
+
+@if (donnees.erreur()) {
+  <p>Vos écoutes n'ont pas pu être lues. Rechargez la page.</p>
+} @else if (tops(); as t) {
+  <app-filtres />
+
+  <p class="total" aria-live="polite">
+    <strong>{{ t.ecoutes | number }}</strong> {{ t.ecoutes > 1 ? 'écoutes' : 'écoute' }} ·
+    <strong>{{ formaterDuree(t.dureeMs) }}</strong>
+  </p>
+
+  <div class="categories" role="group" aria-label="Type de classement">
+    @for (c of categories; track c.id) {
+      <button type="button" [attr.aria-pressed]="categorie() === c.id" (click)="choisir(c.id)">
+        {{ c.nom }}
+      </button>
+    }
+  </div>
+
+  <ol>
+    @for (ligne of visibles(); track ligne.cle) {
+      <li>
+        <span class="rang" aria-hidden="true">{{ $index + 1 }}</span>
+        <span class="nom">
+          {{ ligne.nom }}
+          @if (ligne.artiste) {
+            <small>{{ ligne.artiste }}</small>
+          }
+        </span>
+        <span class="valeur">
+          {{ ligne.ecoutes | number }} {{ ligne.ecoutes > 1 ? 'écoutes' : 'écoute' }}
+          <small>{{ formaterDuree(ligne.dureeMs) }}</small>
+        </span>
+      </li>
+    } @empty {
+      <li>Aucune écoute sur cette période.</li>
+    }
+  </ol>
+
+  @if (lignes().length > limite()) {
+    <button type="button" (click)="afficherPlus()">Afficher plus</button>
+  }
+} @else {
+  <p>Chargement de vos écoutes…</p>
+}

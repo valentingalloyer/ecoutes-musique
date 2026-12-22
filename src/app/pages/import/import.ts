@@ -1,11 +1,13 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import type { DemandeImport, MessageImport } from '../../import/import.worker';
 import type { Bilan } from '../../import/importer';
+import { Donnees } from '../../stockage/donnees';
 import { compterEcoutes, effacerEcoutes } from '../../stockage/stockage';
 
 @Component({
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, RouterLink],
   selector: 'app-import',
   templateUrl: './import.html',
   styleUrl: './import.css',
@@ -35,6 +37,7 @@ export class Import {
     ].filter((ligne) => ligne.toujours || ligne.valeur);
   });
 
+  private readonly donnees = inject(Donnees);
   private worker: Worker | null = null;
 
   constructor() {
@@ -82,6 +85,7 @@ export class Import {
     if (!confirm('Effacer toutes les écoutes enregistrées sur cet appareil ?')) return;
     try {
       await effacerEcoutes();
+      this.donnees.invalider();
       this.bilan.set(null);
       this.erreur.set(null);
     } catch {
@@ -97,6 +101,7 @@ export class Import {
   private async terminer(bilan: Bilan | null): Promise<void> {
     this.worker?.terminate();
     this.worker = null;
+    this.donnees.invalider();
     this.bilan.set(bilan);
     if (!bilan) this.erreur.set("L'import a échoué. Réessayez.");
     // Demande au navigateur de ne pas effacer les données de lui-même.

@@ -1,4 +1,5 @@
 <h2>Importer mes écoutes</h2>
+<p>Vos données restent sur cet appareil.</p>
 
 <label class="depot" [class.survol]="survol()" [class.inactif]="enCours()">
   <strong>Déposez ici votre export Spotify</strong>
@@ -60,6 +61,7 @@
         Ce sont des données fictives : elles disparaîtront dès votre premier import.
       }
     </p>
+    <p><a routerLink="/tops">Voir mes tops</a></p>
     <button type="button" [disabled]="enCours()" (click)="toutEffacer()">Tout effacer</button>
   } @else {
     <p>

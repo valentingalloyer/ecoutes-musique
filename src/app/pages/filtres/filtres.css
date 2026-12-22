@@ -1,0 +1,31 @@
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+select,
+input {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  /* 16 px au moins : en dessous, Safari zoome sur le champ. */
+  font: inherit;
+  font-size: 1rem;
+}
+
+option {
+  background: Canvas;
+  color: CanvasText;
+}
