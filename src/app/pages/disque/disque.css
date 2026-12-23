@@ -30,6 +30,19 @@ circle,
   stroke-linecap: round;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sillon {
+    animation: tracer 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+/* Chaque sillon part de son nom et s'arrête à sa longueur. */
+@keyframes tracer {
+  from {
+    stroke-dasharray: 0 1100;
+  }
+}
+
 .nom {
   fill: #c6d4f3;
   font-size: 13px;

@@ -1,6 +1,7 @@
 <svg viewBox="0 0 340 340" aria-hidden="true">
   <circle class="vinyle" cx="170" cy="170" r="170" />
-  @for (s of sillons(); track $index) {
+  <!-- Un sillon qui change est recréé, donc retracé. -->
+  @for (s of sillons(); track s.trace + s.nom) {
     <g [class.premier]="$first">
       <circle
         class="creux"
@@ -17,6 +18,7 @@
         transform="rotate(-90 170 170)"
         [attr.r]="s.rayon"
         [attr.stroke-dasharray]="s.trace"
+        [style.animation-delay.ms]="$index * 60"
       />
       <path class="courbe" [attr.id]="'sillon-' + $index" [attr.d]="s.courbe" />
       <text class="nom">
