@@ -6,7 +6,7 @@ import {
   renommer,
   type Rattachements,
 } from '../calculs/rattachements';
-import { trouverVariantes } from '../calculs/variantes';
+import { reunirTitres, trouverVariantes } from '../calculs/variantes';
 import type { Ecoute } from '../modele/ecoute';
 import { lireEcoutes } from './stockage';
 
@@ -51,16 +51,17 @@ export class Donnees {
   readonly rattachements = computed(() =>
     renommer(renommer(this.rattachementsChoisis(), this.variantes()), this.fusions()),
   );
-  /** `null` tant qu'elles ne sont pas chargées. Chaque artiste y a un seul nom. */
+  /** `null` tant qu'elles ne sont pas chargées. Chaque artiste et chaque titre y a un seul nom. */
   readonly ecoutes = computed<readonly Ecoute[] | null>(() => {
     const lues = this.lues();
     if (!lues) return null;
     const variantes = this.variantes();
     const fusions = this.fusions();
-    return lues.map((e) => {
+    const nommees = lues.map((e) => {
       const artiste = nomCompte(nomCompte(e.artiste, variantes), fusions);
       return artiste === e.artiste ? e : { ...e, artiste };
     });
+    return reunirTitres(nommees, fusions);
   });
   readonly choixPeriode = signal<ChoixPeriode>({ type: 'tout', du: '', au: '' });
 

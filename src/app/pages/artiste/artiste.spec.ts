@@ -44,7 +44,12 @@ describe('Fiche artiste', () => {
     await ajouterEcoutes([
       ecouteTest({ id: '1', artiste: 'Artiste A' }),
       ecouteTest({ id: '2', artiste: 'Artiste A' }),
-      ecouteTest({ id: '3', artiste: 'Nom B' }),
+      ecouteTest({
+        id: '3',
+        source: 'youtube-music',
+        artiste: 'Nom B',
+        titre: 'Nom B - Titre (Clip officiel)',
+      }),
     ]);
   });
   afterEach(() => {
@@ -64,8 +69,12 @@ describe('Fiche artiste', () => {
     expect(document.activeElement!.tagName).toBe('H2');
     expect(fiche.reunis()).toEqual(['Avec Nom B, sous le nom Artiste A']);
     expect(fiche.titres()).toEqual([3]);
-    const enregistres = (await lireEcoutes()).map((e) => e.artiste).sort();
-    expect(enregistres).toEqual(['Artiste A', 'Artiste A', 'Nom B']);
+    const enregistres = (await lireEcoutes()).map((e) => `${e.artiste} | ${e.titre}`).sort();
+    expect(enregistres).toEqual([
+      'Artiste A | Titre',
+      'Artiste A | Titre',
+      'Nom B | Nom B - Titre (Clip officiel)',
+    ]);
 
     // Le réglage survit à la fermeture du site.
     TestBed.resetTestingModule();
