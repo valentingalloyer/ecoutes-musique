@@ -15,7 +15,7 @@ describe('calculerTops', () => {
       SEUIL,
     );
     expect(tops.artistes).toEqual([
-      { cle: 'Artiste', nom: 'Artiste', artiste: null, ecoutes: 2, dureeMs: 119_999 },
+      { cle: 'Artiste', nom: 'Artiste', artiste: null, nbTitres: 1, ecoutes: 2, dureeMs: 119_999 },
     ]);
     expect(tops.ecoutes).toBe(2);
     expect(tops.dureeMs).toBe(119_999);
@@ -45,6 +45,22 @@ describe('calculerTops', () => {
       ['Autre', 1],
     ]);
     expect(tops.albums).toHaveLength(2);
+  });
+
+  it('compte les titres différents d’un artiste, sans ceux jamais comptés', () => {
+    const tops = calculerTops(
+      [
+        ecouteTest({ titre: 'A' }),
+        ecouteTest({ titre: 'A' }),
+        ecouteTest({ titre: 'B' }),
+        ecouteTest({ titre: 'Passé', dureeMs: 5 }),
+        ecouteTest({ titre: 'A', artiste: 'Duo' }),
+      ],
+      TOUT,
+      SEUIL,
+      new Map([['Duo', 'Artiste']]),
+    );
+    expect(tops.artistes.map((l) => [l.nom, l.nbTitres])).toEqual([['Artiste', 3]]);
   });
 
   it('départage les égalités par le temps d’écoute', () => {

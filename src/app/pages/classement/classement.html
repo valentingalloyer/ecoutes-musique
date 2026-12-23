@@ -5,6 +5,9 @@
       <span class="nom">
         @if (ligne.artiste === null) {
           <a [routerLink]="['/artiste', ligne.nom]">{{ ligne.nom }}</a>
+          <small
+            >{{ ligne.nbTitres | number }} {{ ligne.nbTitres === 1 ? 'titre' : 'titres' }}</small
+          >
         } @else {
           {{ ligne.nom }}
           @if (ligne.artiste !== artistePage()) {
