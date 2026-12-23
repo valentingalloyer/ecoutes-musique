@@ -5,11 +5,10 @@ import { estComptee } from './tops';
 const JOUR = 86_400_000;
 const FENETRE = 30 * JOUR;
 /** Part des écoutes de la fenêtre à partir de laquelle un titre tourne en boucle. */
-const PART_MIN = 0.04;
+const PART_MIN = 0.03;
 /** Évite qu'une poignée d'écoutes suffise pendant un mois calme. */
 const MINIMUM = 5;
 const RECUL = 90 * JOUR;
-const RESTE_MAX = 0.1;
 
 export interface Obsession {
   cle: string;
@@ -38,7 +37,7 @@ function compterJusqua(dates: readonly number[], limite: number): number {
 }
 
 /** Périodes où un titre occupe assez des écoutes sur 30 jours. `dates` et `toutes` sont triés. */
-function periodesEnBoucle(dates: readonly number[], toutes: readonly number[]) {
+function periodesEnBoucle(dates: readonly number[], toutes: readonly number[], partMin: number) {
   const periodes: { debut: number; fin: number; pic: number; part: number }[] = [];
   let debut = 0;
   for (let fin = 0; fin < dates.length; fin++) {
@@ -49,7 +48,7 @@ function periodesEnBoucle(dates: readonly number[], toutes: readonly number[]) {
     const jusqua = Math.max(dates[fin], toutes[0] + FENETRE);
     const total = compterJusqua(toutes, jusqua) - compterJusqua(toutes, dates[fin] - FENETRE);
     const part = nombre / total;
-    if (part < PART_MIN) continue;
+    if (part < partMin) continue;
     const precedente = periodes.at(-1);
     if (precedente && debut <= precedente.fin) {
       precedente.fin = fin;
@@ -63,10 +62,15 @@ function periodesEnBoucle(dates: readonly number[], toutes: readonly number[]) {
 }
 
 /**
- * Titres qui occupent au moins 4 % des écoutes sur 30 jours, puis au plus 10 % du pic dans les 90 jours suivants.
+ * Titres qui occupent au moins 3 % des écoutes sur 30 jours, puis sont au moins trois fois moins
+ * écoutés : dans les 90 jours suivants, pas plus d'écoutes en tout que pendant les 30 jours du pic.
  * Un titre n'apparaît qu'une fois, pour sa période la plus intense.
  */
-export function calculerObsessions(ecoutes: readonly Ecoute[], seuilMs: number): Obsession[] {
+export function calculerObsessions(
+  ecoutes: readonly Ecoute[],
+  seuilMs: number,
+  partMin = PART_MIN,
+): Obsession[] {
   const derniere = etendue(ecoutes)?.au ?? 0;
   const toutes: number[] = [];
   const titres = new Map<string, { titre: string; artiste: string; dates: number[] }>();
@@ -86,11 +90,11 @@ export function calculerObsessions(ecoutes: readonly Ecoute[], seuilMs: number):
   for (const [cle, { titre, artiste, dates }] of titres) {
     if (dates.length < MINIMUM) continue;
     dates.sort((a, b) => a - b);
-    const [meilleure] = periodesEnBoucle(dates, toutes)
+    const [meilleure] = periodesEnBoucle(dates, toutes, partMin)
       .filter(({ fin, pic }) => {
         const limite = dates[fin] + RECUL;
         const suite = dates.filter((date, i) => i > fin && date <= limite).length;
-        return suite <= pic * RESTE_MAX;
+        return suite <= pic;
       })
       .sort((a, b) => b.part - a.part);
     if (!meilleure) continue;

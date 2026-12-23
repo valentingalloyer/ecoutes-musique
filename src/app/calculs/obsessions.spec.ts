@@ -53,12 +53,18 @@ describe('calculerObsessions', () => {
     expect(calculer(serie(0, 6, 0.3), fond(20))).toEqual([]);
   });
 
-  it('tolère jusqu’à 10 % du pic dans les 90 jours suivants', () => {
-    const boucle = serie(0, 20);
-    expect(calculer(boucle, serie(60, 2, 5), finHistorique(300))).toHaveLength(1);
-    expect(calculer(boucle, serie(60, 3, 5), finHistorique(300))).toEqual([]);
+  it('tolère autant d’écoutes en 90 jours que pendant le pic de 30 jours', () => {
+    const boucle = serie(100, 20);
+    expect(calculer(boucle, serie(150, 20, 2.9), fond(20))).toHaveLength(1);
+    expect(calculer(boucle, serie(150, 21, 2.9), fond(20))).toEqual([]);
     // Un retour plus tardif ne change rien.
-    expect(calculer(boucle, serie(150, 10, 5), finHistorique(300))).toHaveLength(1);
+    expect(calculer(boucle, serie(215, 30, 2), fond(20))).toHaveLength(1);
+  });
+
+  it('peut chercher sous 3 %, pour montrer ce qui s’en approche', () => {
+    const ecoutes = [...serie(100, 10), ...fond(20)];
+    expect(calculerObsessions(ecoutes, SEUIL)).toEqual([]);
+    expect(calculerObsessions(ecoutes, SEUIL, 0)).toMatchObject([{ titre: 'Titre', ecoutes: 10 }]);
   });
 
   it('suit une obsession qui dure plus de 30 jours', () => {

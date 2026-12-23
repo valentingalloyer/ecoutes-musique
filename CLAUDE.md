@@ -33,7 +33,7 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 - Variantes d'écriture d'un artiste (majuscules, accents, ponctuation, « et » / « & ») : réunies au chargement sous l'écriture la plus écoutée, titres compris. Rien n'est modifié dans les écoutes enregistrées.
 - Rattachement (« Groupe A » compte comme « Artiste B ») : réglage de l'appareil, réversible, appliqué au calcul des tops artistes et des artistes oubliés. Titres, albums et écoutes gardent le vrai nom. Un seul niveau, jamais de chaîne.
 - Barre d'un artiste (tops) : une bande par titre, cinq couleurs qui se répètent. Au-delà du cinquième titre, ceux sous 1 % de ses écoutes sont réunis en gris.
-- Obsession : au moins 4 % de toutes les écoutes sur 30 jours, avec un minimum de 5 écoutes (la période s'allonge tant que ce rythme tient), puis au plus 10 % du pic dans les 90 jours suivants. Avec moins de 90 jours de recul : « en ce moment ».
+- Obsession : au moins 3 % de toutes les écoutes sur 30 jours, avec un minimum de 5 écoutes (la période s'allonge tant que ce rythme tient), puis au moins trois fois moins : dans les 90 jours suivants, pas plus d'écoutes en tout que pendant le pic. Avec moins de 90 jours de recul : « en ce moment ». Si aucun titre ne convient, les 5 plus proches sont montrés comme « presque ».
 - Artiste oublié : au moins 50 écoutes, aucune dans les 12 mois avant la dernière écoute importée.
 
 ## Méthode

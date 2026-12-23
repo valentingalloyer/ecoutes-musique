@@ -1,7 +1,7 @@
 <h2>Mes obsessions</h2>
 <p>
-  Les titres qui ont pris au moins 4 % de vos écoutes sur 30 jours (et au moins 5 écoutes), puis
-  presque plus rien dans les 90 jours suivants.
+  Les titres qui ont pris au moins 3 % de vos écoutes sur 30 jours (et au moins 5 écoutes), puis que
+  vous avez écoutés au moins trois fois moins pendant 90 jours.
 </p>
 
 @if (donnees.erreur()) {
@@ -11,8 +11,8 @@
 
   @for (groupe of g; track groupe.nom) {
     <h3>{{ groupe.nom }}</h3>
-    @if (!groupe.lignes[0].abandonnee) {
-      <p>En boucle il y a moins de 90 jours : l'avenir dira si vous vous en lassez.</p>
+    @if (groupe.note) {
+      <p>{{ groupe.note }}</p>
     }
     <ol class="classement">
       @for (o of groupe.lignes; track o.cle) {
@@ -25,7 +25,7 @@
           </span>
           <span class="valeur">
             {{ o.ecoutes | number }} écoutes
-            <small>{{ o.part | percent }} sur 30 jours</small>
+            <small>{{ o.part | percent: '1.0-1' }} sur 30 jours</small>
           </span>
         </li>
       }
