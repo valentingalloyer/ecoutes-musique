@@ -14,7 +14,10 @@ export class OubliesPage {
   protected readonly donnees = inject(Donnees);
   protected readonly oublies = computed(() => {
     const ecoutes = this.donnees.ecoutes();
-    return ecoutes && calculerOublies(ecoutes, this.donnees.seuilSecondes() * 1_000);
+    return (
+      ecoutes &&
+      calculerOublies(ecoutes, this.donnees.seuilSecondes() * 1_000, this.donnees.rattachements())
+    );
   });
 
   constructor() {

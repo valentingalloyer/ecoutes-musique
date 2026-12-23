@@ -82,9 +82,11 @@ export class Import {
   }
 
   protected async toutEffacer(): Promise<void> {
-    if (!confirm('Effacer toutes les écoutes enregistrées sur cet appareil ?')) return;
+    if (!confirm('Effacer toutes les écoutes et les rattachements d’artistes de cet appareil ?'))
+      return;
     try {
       await effacerEcoutes();
+      this.donnees.changerRattachements(new Map());
       this.donnees.invalider();
       this.bilan.set(null);
       this.erreur.set(null);

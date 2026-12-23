@@ -1,18 +1,32 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { calculerPeriode, etendue, type ChoixPeriode } from '../calculs/periode';
+import { lireRattachements, type Rattachements } from '../calculs/rattachements';
 import type { Ecoute } from '../modele/ecoute';
 import { lireEcoutes } from './stockage';
 
 const CLE_SEUIL = 'seuil-secondes';
+const CLE_RATTACHEMENTS = 'rattachements';
 const SEUIL_DEFAUT = 30;
 
-function lireSeuil(): number {
+function lireReglage(cle: string): string | null {
   try {
-    const seuil = Number.parseInt(localStorage.getItem(CLE_SEUIL) ?? '', 10);
-    return seuil >= 0 ? seuil : SEUIL_DEFAUT;
+    return localStorage.getItem(cle);
   } catch {
-    return SEUIL_DEFAUT;
+    return null;
   }
+}
+
+function ecrireReglage(cle: string, valeur: string): void {
+  try {
+    localStorage.setItem(cle, valeur);
+  } catch {
+    // Réglage simplement perdu à la fermeture si le navigateur bloque le stockage.
+  }
+}
+
+function lireSeuil(): number {
+  const seuil = Number.parseInt(lireReglage(CLE_SEUIL) ?? '', 10);
+  return seuil >= 0 ? seuil : SEUIL_DEFAUT;
 }
 
 /** Écoutes chargées en mémoire et filtres, communs à toutes les pages. */
@@ -22,6 +36,7 @@ export class Donnees {
   readonly ecoutes = signal<readonly Ecoute[] | null>(null);
   readonly erreur = signal(false);
   readonly seuilSecondes = signal(lireSeuil());
+  readonly rattachements = signal(lireRattachements(lireReglage(CLE_RATTACHEMENTS)));
   readonly choixPeriode = signal<ChoixPeriode>({ type: 'tout', du: '', au: '' });
 
   readonly etendue = computed(() => etendue(this.ecoutes() ?? []));
@@ -47,10 +62,11 @@ export class Donnees {
 
   changerSeuil(secondes: number): void {
     this.seuilSecondes.set(secondes);
-    try {
-      localStorage.setItem(CLE_SEUIL, String(secondes));
-    } catch {
-      // Réglage simplement perdu à la fermeture si le navigateur bloque le stockage.
-    }
+    ecrireReglage(CLE_SEUIL, String(secondes));
+  }
+
+  changerRattachements(rattachements: Rattachements): void {
+    this.rattachements.set(rattachements);
+    ecrireReglage(CLE_RATTACHEMENTS, JSON.stringify([...rattachements]));
   }
 }

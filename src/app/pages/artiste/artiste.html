@@ -1,0 +1,78 @@
+<p><a routerLink="/tops">‹ Tous les tops</a></p>
+<h2>{{ artiste() }}</h2>
+
+@if (donnees.erreur()) {
+  <p>Vos écoutes n'ont pas pu être lues. Rechargez la page.</p>
+} @else if (tops(); as t) {
+  @if (groupes().length) {
+    <ul class="groupes" aria-label="Groupes rattachés">
+      @for (groupe of groupes(); track groupe) {
+        <li>
+          <span>Avec {{ groupe }}</span>
+          <button type="button" [attr.aria-label]="'Détacher ' + groupe" (click)="detacher(groupe)">
+            Détacher
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  <app-filtres />
+
+  <dl class="chiffres">
+    <div>
+      <dt>Titres différents</dt>
+      <dd>{{ t.titres.length | number }}</dd>
+    </div>
+    <div>
+      <dt>Écoutes</dt>
+      <dd>{{ t.ecoutes | number }}</dd>
+    </div>
+    @if (t.dureeMs) {
+      <div>
+        <dt>Temps d'écoute</dt>
+        <dd>{{ formaterDuree(t.dureeMs) }}</dd>
+      </div>
+    }
+  </dl>
+
+  <h3>Ses titres</h3>
+  <app-classement [lignes]="t.titres" [artistePage]="artiste()">
+    Aucune écoute sur cette période.
+  </app-classement>
+
+  @if (t.albums.length) {
+    <h3>Ses albums</h3>
+    <app-classement [lignes]="t.albums" [artistePage]="artiste()" />
+  }
+
+  @if (rattachable()) {
+    <h3>Rattacher à un autre artiste</h3>
+    <p>
+      Les écoutes de {{ artiste() }} compteront pour l'artiste choisi, dans les tops et les artistes
+      oubliés. Vous pourrez revenir en arrière depuis sa fiche.
+    </p>
+    <form (submit)="rattacher($event, champ)">
+      <label>
+        Compte comme
+        <input
+          #champ
+          type="text"
+          list="artistes"
+          autocomplete="off"
+          [attr.aria-invalid]="!!erreur()"
+          aria-describedby="erreur-artiste"
+        />
+      </label>
+      <datalist id="artistes">
+        @for (nom of candidats(); track nom) {
+          <option [value]="nom"></option>
+        }
+      </datalist>
+      <button type="submit">Rattacher</button>
+    </form>
+    <p id="erreur-artiste" class="erreur" role="alert">{{ erreur() }}</p>
+  }
+} @else {
+  <p>Chargement de vos écoutes…</p>
+}

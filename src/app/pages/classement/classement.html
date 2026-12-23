@@ -1,0 +1,29 @@
+<ol class="classement">
+  @for (ligne of visibles(); track ligne.cle) {
+    <li>
+      <span class="rang" aria-hidden="true">{{ $index + 1 }}</span>
+      <span class="nom">
+        @if (ligne.artiste === null) {
+          <a [routerLink]="['/artiste', ligne.nom]">{{ ligne.nom }}</a>
+        } @else {
+          {{ ligne.nom }}
+          @if (ligne.artiste !== artistePage()) {
+            <small>{{ ligne.artiste }}</small>
+          }
+        }
+      </span>
+      <span class="valeur">
+        {{ ligne.ecoutes | number }} {{ ligne.ecoutes > 1 ? 'écoutes' : 'écoute' }}
+        @if (ligne.dureeMs) {
+          <small>{{ formaterDuree(ligne.dureeMs) }}</small>
+        }
+      </span>
+    </li>
+  } @empty {
+    <li><ng-content /></li>
+  }
+</ol>
+
+@if (lignes().length > limite()) {
+  <button type="button" (click)="afficherPlus()">Afficher plus</button>
+}

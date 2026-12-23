@@ -108,3 +108,20 @@ button:disabled {
   display: block;
   opacity: 0.75;
 }
+
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+.chiffres dt {
+  font-size: 0.875rem;
+}
+
+.chiffres dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}

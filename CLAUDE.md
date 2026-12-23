@@ -30,6 +30,7 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 - Les données fictives ont `source: "demo"` et sont effacées au premier vrai import, jamais mélangées.
 - YouTube Music : ni durée ni album. Une écoute sans durée compte toujours, avec un temps nul. Les vidéos YouTube ordinaires sont ignorées. Une date HTML incomprise est comptée illisible, jamais devinée.
 - Un titre se regroupe par artiste + titre, pas par URI.
+- Rattachement (« Groupe A » compte comme « Artiste B ») : réglage de l'appareil, réversible, appliqué au calcul des tops artistes et des artistes oubliés. Titres, albums et écoutes gardent le vrai nom. Un seul niveau, jamais de chaîne.
 - Obsession : au moins 15 écoutes en 30 jours (la période s'allonge tant que ce rythme tient), puis au plus 10 % du pic dans les 90 jours suivants. Avec moins de 90 jours de recul : « en ce moment ».
 - Artiste oublié : au moins 50 écoutes, aucune dans les 12 mois avant la dernière écoute importée.
 
@@ -48,7 +49,3 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 ## Déploiement
 
 Chaque envoi sur `main` lance `.github/workflows/deployer.yml` : tests, build, puis publication sur GitHub Pages. Ne jamais envoyer (`git push`) sans accord explicite.
-
-## À venir
-
-- Rattacher un groupe à un artiste (« Groupe A » compte comme « Artiste B ») : choix de l'utilisateur, enregistré sur l'appareil, appliqué au calcul et réversible, sans modifier les écoutes. À faire avant les artistes oubliés.

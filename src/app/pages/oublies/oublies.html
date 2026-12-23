@@ -13,7 +13,7 @@
         <li>
           <span class="rang" aria-hidden="true">{{ $index + 1 }}</span>
           <span class="nom">
-            {{ a.artiste }}
+            <a [routerLink]="['/artiste', a.artiste]">{{ a.artiste }}</a>
             <small>Dernière écoute le {{ a.derniere | date: 'd MMMM y' }}</small>
           </span>
           <span class="valeur">{{ a.ecoutes | number }} écoutes</span>

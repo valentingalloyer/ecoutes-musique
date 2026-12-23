@@ -1,5 +1,6 @@
 import type { Ecoute } from '../modele/ecoute';
 import { debutEcoute, type Periode } from './periode';
+import { nomCompte, type Rattachements } from './rattachements';
 
 export interface LigneTop {
   cle: string;
@@ -28,6 +29,7 @@ export function calculerTops(
   ecoutes: readonly Ecoute[],
   { du, au }: Periode,
   seuilMs: number,
+  rattachements: Rattachements = new Map(),
 ): Tops {
   const artistes = new Map<string, LigneTop>();
   const titres = new Map<string, LigneTop>();
@@ -47,7 +49,7 @@ export function calculerTops(
       ligne.dureeMs += duree;
     };
 
-    ajouter(artistes, ecoute.artiste, null);
+    ajouter(artistes, nomCompte(ecoute.artiste, rattachements), null);
     ajouter(titres, ecoute.titre, ecoute.artiste);
     if (ecoute.album) ajouter(albums, ecoute.album, ecoute.artiste);
     total.ecoutes += compte;
