@@ -1,6 +1,7 @@
 <h2>Mes obsessions</h2>
 <p>
-  Les titres écoutés au moins 15 fois en 30 jours, puis presque plus dans les 90 jours suivants.
+  Les titres qui ont pris au moins 4 % de vos écoutes sur 30 jours (et au moins 5 écoutes), puis
+  presque plus rien dans les 90 jours suivants.
 </p>
 
 @if (donnees.erreur()) {
@@ -24,7 +25,7 @@
           </span>
           <span class="valeur">
             {{ o.ecoutes | number }} écoutes
-            <small>jusqu'à {{ o.pic | number }} en 30 j</small>
+            <small>jusqu'à {{ o.part | percent }} sur 30 j</small>
           </span>
         </li>
       }

@@ -14,6 +14,11 @@ const serie = (jour: number, nombre: number, pas = 1, champs: Partial<Ecoute> = 
   );
 /** Une écoute d'un autre titre, pour fixer la fin de l'historique. */
 const finHistorique = (jour: number) => serie(jour, 1, 1, { titre: 'Autre' });
+/** `parJour` écoutes quotidiennes de titres tous différents, pendant 300 jours. */
+const fond = (parJour: number) =>
+  Array.from({ length: 300 * parJour }, (_, i) =>
+    serie(i / parJour, 1, 1, { titre: `Fond ${i}` }),
+  ).flat();
 const calculer = (...groupes: Ecoute[][]) => calculerObsessions(groupes.flat(), SEUIL);
 
 describe('calculerObsessions', () => {
@@ -27,13 +32,25 @@ describe('calculerObsessions', () => {
     );
   });
 
-  it('exige 15 écoutes en 30 jours', () => {
-    expect(calculer(serie(0, 14), finHistorique(300))).toEqual([]);
-    expect(calculer(serie(0, 15), finHistorique(300))).toMatchObject([
-      { pic: 15, ecoutes: 15, du: DEPART - SEUIL, abandonnee: true },
+  it('s’adapte à la quantité de musique écoutée', () => {
+    // 10 écoutes : 1,6 % de 600 écoutes en 30 jours, mais 10 % de 90.
+    expect(calculer(serie(100, 10), fond(20))).toEqual([]);
+    const [obsession, ...reste] = calculer(serie(100, 10), fond(3));
+    expect(reste).toEqual([]);
+    expect(obsession).toMatchObject({ ecoutes: 10, abandonnee: true });
+    expect(obsession.part).toBeCloseTo(0.1, 2);
+  });
+
+  it('exige au moins 5 écoutes', () => {
+    expect(calculer(serie(0, 4), finHistorique(300))).toEqual([]);
+    expect(calculer(serie(0, 5), finHistorique(300))).toMatchObject([
+      { part: 1, ecoutes: 5, du: DEPART - SEUIL },
     ]);
-    // 20 écoutes, mais jamais plus de 10 en 30 jours.
-    expect(calculer(serie(0, 20, 3), finHistorique(300))).toEqual([]);
+  });
+
+  it('ne prend pas les tout premiers jours de l’historique pour une obsession', () => {
+    // 6 écoutes sur les 26 des deux premiers jours, mais 1 % des 30 premiers.
+    expect(calculer(serie(0, 6, 0.3), fond(20))).toEqual([]);
   });
 
   it('tolère jusqu’à 10 % du pic dans les 90 jours suivants', () => {
@@ -45,7 +62,7 @@ describe('calculerObsessions', () => {
   });
 
   it('suit une obsession qui dure plus de 30 jours', () => {
-    expect(calculer(serie(0, 70), finHistorique(300))).toMatchObject([{ pic: 30, ecoutes: 70 }]);
+    expect(calculer(serie(0, 70), finHistorique(300))).toMatchObject([{ ecoutes: 70 }]);
   });
 
   it('ne conclut pas avant 90 jours de recul', () => {
@@ -54,9 +71,9 @@ describe('calculerObsessions', () => {
   });
 
   it('garde la période la plus intense d’un titre, dans n’importe quel ordre', () => {
-    const [obsession, ...reste] = calculer(finHistorique(600), serie(300, 25), serie(0, 16));
+    const [obsession, ...reste] = calculer(serie(200, 25), serie(0, 16), fond(3));
     expect(reste).toEqual([]);
-    expect(obsession.pic).toBe(25);
+    expect(obsession.ecoutes).toBe(25);
   });
 
   it('ignore les écoutes sous le seuil', () => {
