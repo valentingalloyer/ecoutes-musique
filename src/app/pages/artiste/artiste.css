@@ -1,5 +1,4 @@
 h2 {
-  overflow-wrap: anywhere;
   font-size: clamp(2.5rem, 13vw, 4rem);
 }
 
