@@ -21,11 +21,11 @@
           <span class="nom">
             {{ o.titre }}
             <small>{{ o.artiste }}</small>
-            <small>Du {{ o.du | date: 'd MMM y' }} au {{ o.au | date: 'd MMM y' }}</small>
+            <small>{{ DATES.formatRange(o.du, o.au) }}</small>
           </span>
           <span class="valeur">
             {{ o.ecoutes | number }} écoutes
-            <small>jusqu'à {{ o.part | percent }} sur 30 j</small>
+            <small>{{ o.part | percent }} sur 30 jours</small>
           </span>
         </li>
       }

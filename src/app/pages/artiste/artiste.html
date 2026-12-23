@@ -1,4 +1,10 @@
-<p><a routerLink="/tops">‹ Tous les tops</a></p>
+<p>
+  <a routerLink="/tops"
+    ><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M8 1.5 3.5 6 8 10.5" /></svg
+    >Tous les tops</a
+  >
+</p>
 <h2>{{ artiste() }}</h2>
 
 @if (donnees.erreur()) {

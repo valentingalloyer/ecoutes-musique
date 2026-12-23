@@ -1,15 +1,16 @@
-import { DatePipe, DecimalPipe, PercentPipe } from '@angular/common';
+import { DecimalPipe, PercentPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { calculerObsessions } from '../../calculs/obsessions';
 import { Donnees } from '../../stockage/donnees';
 import { Filtres } from '../filtres/filtres';
 
 @Component({
-  imports: [DatePipe, DecimalPipe, Filtres, PercentPipe],
+  imports: [DecimalPipe, Filtres, PercentPipe],
   selector: 'app-obsessions',
   templateUrl: './obsessions.html',
 })
 export class Obsessions {
+  protected readonly DATES = new Intl.DateTimeFormat('fr', { dateStyle: 'medium' });
   protected readonly donnees = inject(Donnees);
   protected readonly groupes = computed(() => {
     const ecoutes = this.donnees.ecoutes();
