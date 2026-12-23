@@ -98,8 +98,14 @@
         <p class="detail">{{ detailJour() || 'Survolez ou touchez un jour pour le détail.' }}</p>
         <div
           class="calendrier"
+          role="group"
+          tabindex="0"
+          [attr.aria-label]="'Jours de ' + annee()"
           (pointerover)="detailJour.set(texteCase($event) ?? detailJour())"
-          (pointerleave)="detailJour.set('')"
+          (pointerleave)="quitter($event, detailJour)"
+          (focusin)="detailJour.set(texteCase($event) ?? aideClavier($event))"
+          (focusout)="detailJour.set('')"
+          (keydown)="parcourir($event, 7)"
         >
           @for (m of c.mois; track m.nom) {
             <section>
@@ -107,6 +113,7 @@
               <ol>
                 @for (j of m.jours; track j.numero) {
                   <li
+                    tabindex="-1"
                     [attr.data-niveau]="j.niveau"
                     [style.grid-column-start]="$first ? m.decalage + 1 : null"
                   >
@@ -129,8 +136,13 @@
     <div>
       <p class="detail">{{ detailHeure() || 'Survolez ou touchez une case pour le détail.' }}</p>
       <table
+        tabindex="0"
+        aria-label="Écoutes par jour et par heure"
         (pointerover)="detailHeure.set(texteCase($event) ?? detailHeure())"
-        (pointerleave)="detailHeure.set('')"
+        (pointerleave)="quitter($event, detailHeure)"
+        (focusin)="detailHeure.set(texteCase($event) ?? aideClavier($event))"
+        (focusout)="detailHeure.set('')"
+        (keydown)="parcourir($event, 24)"
       >
         <thead>
           <tr>
@@ -148,7 +160,7 @@
                 <span class="cache">{{ ligne.nom }}</span>
               </th>
               @for (h of ligne.heures; track $index) {
-                <td [attr.data-niveau]="h.niveau">
+                <td tabindex="-1" [attr.data-niveau]="h.niveau">
                   <span class="cache">{{ h.texte }}</span>
                 </td>
               }

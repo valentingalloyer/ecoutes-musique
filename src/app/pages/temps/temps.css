@@ -143,6 +143,14 @@ td {
   border-radius: 3px;
 }
 
+/* Ce qu'on atteint au clavier ne passe pas sous le détail, qui reste collé en haut. */
+.calendrier,
+table,
+.calendrier li,
+td {
+  scroll-margin-top: 4.5rem;
+}
+
 .calendrier li:hover,
 td:hover {
   outline: 2px solid currentColor;

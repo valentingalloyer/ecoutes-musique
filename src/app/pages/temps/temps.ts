@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, type WritableSignal } from '@angular/core';
 import {
   calculerActivite,
   calculerSeuils,
@@ -41,7 +41,7 @@ export class Temps {
 
   private readonly uniteChoisie = signal<Unite>('temps');
   private readonly anneeChoisie = signal<number | null>(null);
-  /** Case survolée ou touchée. */
+  /** Case survolée, touchée ou atteinte au clavier. */
   protected readonly detailJour = signal('');
   protected readonly detailHeure = signal('');
 
@@ -132,6 +132,32 @@ export class Temps {
   protected texteCase(evenement: Event): string | null {
     const cible = evenement.target as HTMLElement;
     return cible.closest('[data-niveau]')?.querySelector('.cache')?.textContent ?? null;
+  }
+
+  /** Au doigt, le détail reste affiché une fois le doigt levé. */
+  protected quitter(evenement: PointerEvent, detail: WritableSignal<string>): void {
+    if (evenement.pointerType === 'mouse') detail.set('');
+  }
+
+  protected aideClavier(evenement: Event): string {
+    const cadre = evenement.target as HTMLElement;
+    return cadre.matches(':focus-visible') ? 'Utilisez les flèches du clavier.' : '';
+  }
+
+  /** Flèches : case voisine, ou même colonne sur la ligne voisine. Depuis le cadre : première case. */
+  protected parcourir(evenement: KeyboardEvent, parLigne: number): void {
+    const pas = new Map([
+      ['ArrowLeft', -1],
+      ['ArrowRight', 1],
+      ['ArrowUp', -parLigne],
+      ['ArrowDown', parLigne],
+    ]).get(evenement.key);
+    if (!pas || evenement.altKey || evenement.ctrlKey || evenement.metaKey) return;
+    evenement.preventDefault();
+    const cadre = evenement.currentTarget as HTMLElement;
+    const cases = [...cadre.querySelectorAll<HTMLElement>('[data-niveau]')];
+    const actuelle = cases.indexOf(evenement.target as HTMLElement);
+    cases[actuelle < 0 ? 0 : actuelle + pas]?.focus();
   }
 
   private valeur(mesure: Mesure): number {
