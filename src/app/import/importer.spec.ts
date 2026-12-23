@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
 import { strToU8, zipSync } from 'fflate';
+import { calculerTops } from '../calculs/tops';
 import { genererDemo } from '../demo/generateur';
 import { compterEcoutes, effacerEcoutes, lireEcoutes } from '../stockage/stockage';
 import { importerDemo, importerFichiers } from './importer';
@@ -47,6 +48,29 @@ describe('importerFichiers', () => {
     expect(premier.nouvelles).toBeGreaterThan(900);
     expect(second.nouvelles).toBe(0);
     expect(second.doublons).toBe(premier.nouvelles + premier.doublons);
+  });
+
+  it('additionne Spotify et YouTube Music pour un même titre', async () => {
+    const spotify = fichier('Streaming_History_Audio_2020_0.json', json(0, 100));
+    await importerFichiers([spotify], rien);
+    const { titre, artiste } = (await lireEcoutes())[0];
+    const youtube = JSON.stringify([
+      {
+        header: 'YouTube Music',
+        title: `Vous avez regardé ${titre}`,
+        titleUrl: 'https://music.youtube.com/watch?v=demo',
+        subtitles: [{ name: `${artiste} - Topic` }],
+        time: '2025-01-05T17:22:31.456Z',
+      },
+    ]);
+    const compter = async () =>
+      calculerTops(await lireEcoutes(), { du: -Infinity, au: Infinity }, 0).titres.find(
+        (t) => t.nom === titre && t.artiste === artiste,
+      )!.ecoutes;
+    const avant = await compter();
+    const bilan = await importerFichiers([fichier('watch-history.json', youtube)], rien);
+    expect(bilan).toMatchObject({ nouvelles: 1, erreurs: [] });
+    expect(await compter()).toBe(avant + 1);
   });
 
   it('signale les fichiers refusés et importe quand même les autres', async () => {

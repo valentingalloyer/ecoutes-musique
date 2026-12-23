@@ -102,10 +102,10 @@ describe('calendrier', () => {
 });
 
 describe('niveaux de couleur', () => {
-  it('répartit les valeurs en quatre niveaux, zéro à part', () => {
-    const seuils = calculerSeuils([0, 8, 1, 2, 3, 4, 5, 6, 7]);
-    expect(seuils).toEqual([2, 4, 6]);
-    expect([0, 1, 2, 3, 6, 7, 8].map((v) => niveau(v, seuils))).toEqual([0, 1, 1, 2, 3, 4, 4]);
+  it('répartit les valeurs en huit niveaux, zéro à part', () => {
+    const seuils = calculerSeuils(Array.from({ length: 139 }, (_, i) => i));
+    expect(seuils).toEqual([3, 9, 20, 35, 54, 78, 105]);
+    expect([0, 1, 10, 62, 138].map((v) => niveau(v, seuils))).toEqual([0, 1, 3, 6, 8]);
   });
 
   it('supporte peu de valeurs différentes', () => {

@@ -100,16 +100,24 @@ export function calendrier(annee: number): MoisCalendrier[] {
   }));
 }
 
-/** Coupe les valeurs non nulles en quatre groupes de taille proche, pour colorer une carte. */
+const NIVEAUX = 8;
+
+/**
+ * Seuils entre les couleurs d'une carte, de la plus petite à la plus grande valeur non nulle.
+ * Ils s'écartent en montant : les petites valeurs restent distinctes malgré un record isolé.
+ */
 export function calculerSeuils(valeurs: readonly number[]): number[] {
-  const triees = valeurs.filter((v) => v > 0).sort((a, b) => a - b);
-  const distinctes = [...new Set(triees)];
-  if (distinctes.length <= 4) return distinctes.slice(0, -1);
-  const quarts = [0.25, 0.5, 0.75].map((q) => triees[Math.ceil(triees.length * q) - 1]);
-  return [...new Set(quarts)].filter((seuil) => seuil < triees[triees.length - 1]);
+  const distinctes = [...new Set(valeurs)].filter((v) => v > 0).sort((a, b) => a - b);
+  if (distinctes.length <= NIVEAUX) return distinctes.slice(0, -1);
+  const min = distinctes[0];
+  const ecart = distinctes[distinctes.length - 1] - min;
+  const seuils = Array.from({ length: NIVEAUX - 1 }, (_, i) =>
+    Math.floor(min + ecart * ((i + 1) / NIVEAUX) ** 2),
+  );
+  return [...new Set(seuils)];
 }
 
-/** 0 pour une valeur nulle, puis 1 à 4 selon les seuils. */
+/** 0 pour une valeur nulle, puis 1 à 8 selon les seuils. */
 export function niveau(valeur: number, seuils: readonly number[]): number {
   return valeur > 0 ? 1 + seuils.filter((seuil) => valeur > seuil).length : 0;
 }
