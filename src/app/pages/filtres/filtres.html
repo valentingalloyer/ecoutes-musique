@@ -23,17 +23,19 @@
     }
   }
   <label>
-    Minimum (secondes)
-    <input
-      #seuil
-      class="seuil"
-      type="number"
-      inputmode="numeric"
-      min="0"
-      max="600"
-      step="1"
-      [value]="donnees.seuilSecondes()"
-      (change)="changerSeuil(seuil)"
-    />
+    Compter une écoute dès
+    <span class="seuil">
+      <input
+        #seuil
+        type="number"
+        inputmode="numeric"
+        min="0"
+        max="600"
+        step="1"
+        [value]="donnees.seuilSecondes()"
+        (change)="changerSeuil(seuil)"
+      />
+      secondes</span
+    >
   </label>
 </div>
