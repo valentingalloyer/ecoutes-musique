@@ -36,9 +36,9 @@
         </div>
       }
     </dl>
-    @if (sillons().length) {
+    @if (t.titres.length) {
       <app-disque
-        [valeurs]="sillons()"
+        [lignes]="t.titres"
         [centre]="(t.titres.length | number)!"
         [legende]="t.titres.length > 1 ? 'titres' : 'titre'"
       />

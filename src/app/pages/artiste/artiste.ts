@@ -45,11 +45,6 @@ export class Artiste {
     );
   });
 
-  /** Un sillon par titre, les 16 premiers seulement. */
-  protected readonly sillons = computed(() =>
-    (this.tops()?.titres ?? []).slice(0, 16).map((ligne) => ligne.ecoutes),
-  );
-
   /** Artistes auxquels celui-ci peut être rattaché. */
   protected readonly candidats = computed(() => {
     const rattachements = this.donnees.rattachements();

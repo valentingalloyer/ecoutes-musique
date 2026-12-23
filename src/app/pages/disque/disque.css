@@ -9,7 +9,8 @@ svg {
   width: 100%;
 }
 
-circle {
+circle,
+.courbe {
   fill: none;
 }
 
@@ -19,22 +20,36 @@ circle {
 
 .creux {
   stroke: #3a334c;
+  /* Le sillon vide s'arrête où commence le nom. */
+  stroke-dasharray: 75 25;
 }
 
 .sillon {
   stroke: #c6d4f3;
+  stroke-width: 7;
   stroke-linecap: round;
 }
 
-.creux:nth-of-type(2) + .sillon {
+.nom {
+  fill: #c6d4f3;
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: end;
+}
+
+.premier .sillon {
   stroke: var(--corail);
+}
+
+.premier .nom {
+  fill: var(--corail);
 }
 
 .etiquette {
   fill: var(--corail);
 }
 
-text {
+.centre {
   fill: #1a1526;
   text-anchor: middle;
 }

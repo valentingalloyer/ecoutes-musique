@@ -7,9 +7,9 @@
 
   <div class="scene">
     <div>
-      @if (sillons().length) {
+      @if (t[categorie()].length) {
         <app-disque
-          [valeurs]="sillons()"
+          [lignes]="t[categorie()]"
           [centre]="(t.ecoutes | number)!"
           [legende]="t.ecoutes > 1 ? 'écoutes' : 'écoute'"
         />
@@ -19,8 +19,8 @@
         @if (t.dureeMs) {
           en <strong>{{ formaterDuree(t.dureeMs) }}</strong>
         }
-        @if (sillons().length) {
-          <br />Le sillon extérieur est votre n° 1.
+        @if (t[categorie()].length) {
+          <br />Plus le sillon est long, plus vous avez écouté.
         }
       </p>
     </div>

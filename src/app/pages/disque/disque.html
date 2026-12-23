@@ -1,18 +1,30 @@
 <svg viewBox="0 0 340 340" aria-hidden="true">
   <circle class="vinyle" cx="170" cy="170" r="170" />
   @for (s of sillons(); track $index) {
-    <circle class="creux" cx="170" cy="170" [attr.r]="s.rayon" />
-    <circle
-      class="sillon"
-      cx="170"
-      cy="170"
-      transform="rotate(-90 170 170)"
-      [attr.r]="s.rayon"
-      [attr.stroke-width]="s.epaisseur"
-      [attr.stroke-dasharray]="s.trace"
-    />
+    <g [class.premier]="$first">
+      <circle
+        class="creux"
+        cx="170"
+        cy="170"
+        pathLength="100"
+        transform="rotate(-90 170 170)"
+        [attr.r]="s.rayon"
+      />
+      <circle
+        class="sillon"
+        cx="170"
+        cy="170"
+        transform="rotate(-90 170 170)"
+        [attr.r]="s.rayon"
+        [attr.stroke-dasharray]="s.trace"
+      />
+      <path class="courbe" [attr.id]="'sillon-' + $index" [attr.d]="s.courbe" />
+      <text class="nom">
+        <textPath [attr.href]="'#sillon-' + $index" startOffset="96%">{{ s.nom }}</textPath>
+      </text>
+    </g>
   }
-  <circle class="etiquette" cx="170" cy="170" r="64" />
-  <text x="170" y="170" font-size="28" font-weight="800">{{ centre() }}</text>
-  <text x="170" y="192" font-size="16" font-weight="500">{{ legende() }}</text>
+  <circle class="etiquette" cx="170" cy="170" r="52" />
+  <text class="centre" x="170" y="171" font-size="24" font-weight="800">{{ centre() }}</text>
+  <text class="centre" x="170" y="190" font-size="15" font-weight="500">{{ legende() }}</text>
 </svg>

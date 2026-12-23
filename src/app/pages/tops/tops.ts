@@ -36,10 +36,6 @@ export class TopsPage {
     );
   });
 
-  protected readonly sillons = computed(() =>
-    (this.tops()?.[this.categorie()] ?? []).slice(0, 8).map((ligne) => ligne.ecoutes),
-  );
-
   constructor() {
     void this.donnees.charger();
   }
