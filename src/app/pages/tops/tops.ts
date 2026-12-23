@@ -1,7 +1,8 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { formaterDuree } from '../../calculs/duree';
-import { calculerTops } from '../../calculs/tops';
+import { ecrireResume } from '../../calculs/resume';
+import { calculerTops, type Tops } from '../../calculs/tops';
 import { Donnees } from '../../stockage/donnees';
 import { Classement } from '../classement/classement';
 import { Disque } from '../disque/disque';
@@ -36,7 +37,32 @@ export class TopsPage {
     );
   });
 
+  /** Calculé seulement quand on le copie. */
+  protected readonly resume = computed(() =>
+    ecrireResume(
+      this.donnees.ecoutes()!,
+      this.donnees.periode(),
+      this.donnees.seuilSecondes() * 1_000,
+      this.donnees.rattachements(),
+    ),
+  );
+  /** Changer un filtre l'efface : le texte copié ne correspond plus à la page. */
+  protected readonly copie = linkedSignal<Tops | null, 'faite' | 'bloquee' | null>({
+    source: this.tops,
+    computation: () => null,
+  });
+
   constructor() {
     void this.donnees.charger();
+  }
+
+  protected async copierResume(): Promise<void> {
+    const resume = this.resume();
+    try {
+      await navigator.clipboard.writeText(resume);
+      this.copie.set('faite');
+    } catch {
+      this.copie.set('bloquee');
+    }
   }
 }

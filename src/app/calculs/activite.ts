@@ -2,6 +2,11 @@ import type { Ecoute } from '../modele/ecoute';
 import { debutEcoute, type Periode } from './periode';
 import { estComptee } from './tops';
 
+export const MOIS = Array.from({ length: 12 }, (_, mois) =>
+  new Intl.DateTimeFormat('fr', { month: 'long' }).format(new Date(2024, mois, 1)),
+);
+export const SEMAINE = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+
 export interface Mesure {
   ecoutes: number;
   dureeMs: number;
@@ -80,6 +85,11 @@ export function regrouper(jours: ReadonlyMap<string, Mesure>): Tranche[] {
     tranche.dureeMs += mesure.dureeMs;
   }
   return tranches;
+}
+
+/** « mars 2025 », ou « 2025 » pour une année entière. */
+export function nomTranche({ annee, mois }: Tranche): string {
+  return mois === null ? String(annee) : `${MOIS[mois]} ${annee}`;
 }
 
 export interface MoisCalendrier {

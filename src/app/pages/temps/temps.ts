@@ -4,11 +4,14 @@ import {
   calculerActivite,
   calculerSeuils,
   calendrier,
+  MOIS,
   niveau,
+  nomTranche,
   regrouper,
+  SEMAINE,
   type Mesure,
 } from '../../calculs/activite';
-import { formaterDuree } from '../../calculs/duree';
+import { decrire, formaterDuree } from '../../calculs/duree';
 import { Donnees } from '../../stockage/donnees';
 import { Filtres } from '../filtres/filtres';
 
@@ -16,16 +19,7 @@ type Unite = 'temps' | 'ecoutes';
 
 const NOMBRE = new Intl.NumberFormat('fr');
 const JOUR = new Intl.DateTimeFormat('fr', { dateStyle: 'full' });
-const MOIS = Array.from({ length: 12 }, (_, mois) =>
-  new Intl.DateTimeFormat('fr', { month: 'long' }).format(new Date(2024, mois, 1)),
-);
-const SEMAINE = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 const RIEN: Mesure = { ecoutes: 0, dureeMs: 0 };
-
-function decrire({ ecoutes, dureeMs }: Mesure): string {
-  const nombre = `${NOMBRE.format(ecoutes)} ${ecoutes > 1 ? 'écoutes' : 'écoute'}`;
-  return dureeMs ? `${nombre}, ${formaterDuree(dureeMs)}` : nombre;
-}
 
 @Component({
   imports: [DecimalPipe, Filtres],
@@ -60,7 +54,7 @@ export class Temps {
     const tranches = regrouper(this.activite()?.jours ?? new Map());
     const max = tranches.reduce((m, t) => Math.max(m, this.valeur(t)), 0);
     return tranches.map((t) => ({
-      nom: t.mois === null ? String(t.annee) : `${MOIS[t.mois]} ${t.annee}`,
+      nom: nomTranche(t),
       texte: this.formater(this.valeur(t)),
       pourcent: max ? (this.valeur(t) / max) * 100 : 0,
     }));

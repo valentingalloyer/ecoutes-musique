@@ -8,6 +8,7 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 - Les vrais exports vont dans `donnees-perso/`, ignoré par Git. Ne jamais utiliser `git add -f`.
 - Les tests utilisent uniquement des données fictives générées.
 - Aucune donnée ne sort du navigateur : pas de backend, compte, statistiques, police ou script externes. La CSP de `src/index.html` le garantit, ne pas l'assouplir.
+- « Copier mon résumé » copie au clic un texte (noms, titres, totaux) dans le presse-papiers, que l'utilisateur colle où il veut. L'app ne l'envoie jamais elle-même à une IA.
 - Ne jamais stocker `ip_addr` ni `user_agent` : le parseur recopie les champs utiles un par un.
 - Commits avec une adresse `noreply` GitHub.
 

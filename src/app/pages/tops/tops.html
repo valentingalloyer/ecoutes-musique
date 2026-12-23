@@ -23,6 +23,32 @@
           <br />Plus le sillon est long, plus vous avez écouté.
         }
       </p>
+      @if (t.ecoutes) {
+        <button type="button" (click)="copierResume()">Copier mon résumé</button>
+        <p class="copie" role="status">
+          @switch (copie()) {
+            @case ('faite') {
+              <strong>Résumé copié.</strong> Collez-le dans une IA, puis écrivez votre question.
+            }
+            @case ('bloquee') {
+              Votre navigateur a bloqué la copie. Copiez vous-même le texte ci-dessous.
+            }
+            @default {
+              À coller dans une IA pour lui poser vos questions. Rien n'est envoyé sans vous.
+            }
+          }
+        </p>
+        @if (copie() === 'bloquee') {
+          <textarea
+            #zone
+            readonly
+            rows="8"
+            aria-label="Mon résumé"
+            [value]="resume()"
+            (focus)="zone.select()"
+          ></textarea>
+        }
+      }
     </div>
 
     <div>
