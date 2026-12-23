@@ -156,6 +156,7 @@ button:disabled {
 }
 
 .classement .valeur {
+  min-width: 3.25rem;
   font-size: 1.05rem;
   font-weight: 600;
   text-align: right;

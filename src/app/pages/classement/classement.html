@@ -1,5 +1,12 @@
+@if (visibles()[0]?.barre) {
+  <p>
+    Chaque bande est un titre. Survolez-la ou touchez-la pour voir lequel. En gris, les moins
+    écoutés.
+  </p>
+}
 <ol class="classement">
-  @for (ligne of visibles(); track ligne.cle) {
+  @for (v of visibles(); track v.ligne.cle) {
+    @let ligne = v.ligne;
     <li>
       <span class="rang" aria-hidden="true">{{ $index + 1 }}</span>
       <span class="nom">
@@ -7,6 +14,18 @@
           <a [routerLink]="['/artiste', ligne.nom]">{{ ligne.nom }}</a>
         } @else {
           {{ ligne.nom }}
+        }
+        @if (v.barre) {
+          <!-- La fiche de l'artiste donne la même chose en liste. -->
+          <span
+            class="titres"
+            aria-hidden="true"
+            (pointerdown)="viser($event, ligne)"
+            (pointermove)="viser($event, ligne)"
+            (pointerleave)="quitter($event)"
+          >
+            <span [style.background]="v.barre"></span>
+          </span>
         }
         @if (detail(ligne); as texte) {
           <small>{{ texte }}</small>

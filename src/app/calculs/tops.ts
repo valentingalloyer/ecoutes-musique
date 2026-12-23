@@ -7,8 +7,8 @@ export interface LigneTop {
   nom: string;
   /** Artiste d'un titre ou d'un album. */
   artiste: string | null;
-  /** Nombre de titres différents d'un artiste. */
-  nbTitres?: number;
+  /** Titres d'un artiste, du plus au moins écouté. */
+  titres?: LigneTop[];
   ecoutes: number;
   dureeMs: number;
 }
@@ -64,9 +64,9 @@ export function calculerTops(
       .sort((a, b) => b.ecoutes - a.ecoutes || b.dureeMs - a.dureeMs || (a.cle < b.cle ? -1 : 1));
 
   const titresClasses = classer(titres);
-  for (const { artiste } of titresClasses) {
-    const ligne = artistes.get(nomCompte(artiste!, rattachements))!;
-    ligne.nbTitres = (ligne.nbTitres ?? 0) + 1;
+  for (const titre of titresClasses) {
+    const ligne = artistes.get(nomCompte(titre.artiste!, rattachements))!;
+    (ligne.titres ??= []).push(titre);
   }
 
   return {

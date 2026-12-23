@@ -1,0 +1,21 @@
+/* Zone sensible plus haute que la barre, pour le doigt. */
+.titres {
+  --titre-1: var(--corail);
+  --titre-2: #4a8ff0;
+  --titre-3: #c79100;
+  --titre-4: #b765dd;
+  --titre-5: #12a37f;
+  --titre-autre: #7c779c;
+  --titre-fond: #1a1526;
+  display: block;
+  padding: 0.5rem 0;
+  cursor: crosshair;
+}
+
+.titres span {
+  display: block;
+  height: 0.75rem;
+  border: 2px solid var(--titre-fond);
+  border-radius: 0.5rem;
+  background-clip: padding-box;
+}
