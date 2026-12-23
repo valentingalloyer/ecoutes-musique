@@ -4,12 +4,13 @@ import { formaterDuree } from '../../calculs/duree';
 import { calculerTops } from '../../calculs/tops';
 import { Donnees } from '../../stockage/donnees';
 import { Classement } from '../classement/classement';
+import { Disque } from '../disque/disque';
 import { Filtres } from '../filtres/filtres';
 
 type Categorie = 'artistes' | 'titres' | 'albums';
 
 @Component({
-  imports: [Classement, DecimalPipe, Filtres],
+  imports: [Classement, DecimalPipe, Disque, Filtres],
   selector: 'app-tops',
   templateUrl: './tops.html',
   styleUrl: './tops.css',
@@ -34,6 +35,10 @@ export class TopsPage {
       this.donnees.rattachements(),
     );
   });
+
+  protected readonly sillons = computed(() =>
+    (this.tops()?.[this.categorie()] ?? []).slice(0, 8).map((ligne) => ligne.ecoutes),
+  );
 
   constructor() {
     void this.donnees.charger();

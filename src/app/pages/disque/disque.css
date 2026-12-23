@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+}
+
+svg {
+  display: block;
+  width: 100%;
+}
+
+circle {
+  fill: none;
+}
+
+.vinyle {
+  fill: light-dark(#1a1526, #0a0711);
+}
+
+.creux {
+  stroke: #3a334c;
+}
+
+.sillon {
+  stroke: #c6d4f3;
+  stroke-linecap: round;
+}
+
+.creux:nth-of-type(2) + .sillon {
+  stroke: var(--corail);
+}
+
+.etiquette {
+  fill: var(--corail);
+}
+
+text {
+  fill: #1a1526;
+  text-anchor: middle;
+}

@@ -7,11 +7,12 @@ import { calculerTops } from '../../calculs/tops';
 import { ARTISTE_INCONNU } from '../../modele/ecoute';
 import { Donnees } from '../../stockage/donnees';
 import { Classement } from '../classement/classement';
+import { Disque } from '../disque/disque';
 import { Filtres } from '../filtres/filtres';
 
 /** Fiche d'un artiste : ses titres, ses albums et les groupes qui comptent pour lui. */
 @Component({
-  imports: [Classement, DecimalPipe, Filtres, RouterLink],
+  imports: [Classement, DecimalPipe, Disque, Filtres, RouterLink],
   selector: 'app-artiste',
   templateUrl: './artiste.html',
   styleUrl: './artiste.css',
@@ -43,6 +44,11 @@ export class Artiste {
       this.donnees.seuilSecondes() * 1_000,
     );
   });
+
+  /** Un sillon par titre, les 16 premiers seulement. */
+  protected readonly sillons = computed(() =>
+    (this.tops()?.titres ?? []).slice(0, 16).map((ligne) => ligne.ecoutes),
+  );
 
   /** Artistes auxquels celui-ci peut être rattaché. */
   protected readonly candidats = computed(() => {

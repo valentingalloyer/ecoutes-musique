@@ -1,3 +1,16 @@
 .total {
   font-variant-numeric: tabular-nums;
 }
+
+app-disque {
+  margin: 0 auto;
+}
+
+@media (min-width: 48rem) {
+  .scene {
+    display: grid;
+    grid-template-columns: 22rem 1fr;
+    align-items: start;
+    gap: 3rem;
+  }
+}

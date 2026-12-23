@@ -15,14 +15,18 @@ select,
 input {
   box-sizing: border-box;
   min-height: 2.75rem;
-  padding: 0 0.5rem;
-  border: 1px solid var(--bordure);
-  border-radius: 0.5rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--bordure);
+  border-radius: 1.375rem;
   background: transparent;
   color: inherit;
   /* 16 px au moins : en dessous, Safari zoome sur le champ. */
   font: inherit;
   font-size: 1rem;
+}
+
+.seuil {
+  width: 6.5rem;
 }
 
 option {

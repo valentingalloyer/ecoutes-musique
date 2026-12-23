@@ -19,22 +19,31 @@
 
   <app-filtres />
 
-  <dl class="chiffres">
-    <div>
-      <dt>Titres différents</dt>
-      <dd>{{ t.titres.length | number }}</dd>
-    </div>
-    <div>
-      <dt>Écoutes</dt>
-      <dd>{{ t.ecoutes | number }}</dd>
-    </div>
-    @if (t.dureeMs) {
+  <div class="pochette">
+    <dl class="chiffres">
       <div>
-        <dt>Temps d'écoute</dt>
-        <dd>{{ formaterDuree(t.dureeMs) }}</dd>
+        <dt>Titres différents</dt>
+        <dd>{{ t.titres.length | number }}</dd>
       </div>
+      <div>
+        <dt>Écoutes</dt>
+        <dd>{{ t.ecoutes | number }}</dd>
+      </div>
+      @if (t.dureeMs) {
+        <div>
+          <dt>Temps d'écoute</dt>
+          <dd>{{ formaterDuree(t.dureeMs) }}</dd>
+        </div>
+      }
+    </dl>
+    @if (sillons().length) {
+      <app-disque
+        [valeurs]="sillons()"
+        [centre]="(t.titres.length | number)!"
+        [legende]="t.titres.length > 1 ? 'titres' : 'titre'"
+      />
     }
-  </dl>
+  </div>
 
   <h3>Ses titres</h3>
   <app-classement [lignes]="t.titres" [artistePage]="artiste()">

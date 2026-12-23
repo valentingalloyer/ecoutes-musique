@@ -19,7 +19,7 @@ App web d'analyse d'écoutes musicales : Angular, site 100 % statique, interface
 - `stockage/` : accès IndexedDB
 - `calculs/` : fonctions pures testées, sans Angular ni DOM
 - `demo/` : générateur de données fictives
-- `pages/` : interface
+- `pages/` : interface. Couleurs et police communes dans `src/styles.css` (style « disque ») ; police incluse dans le site, jamais chargée d'ailleurs
 
 ## Règles métier
 

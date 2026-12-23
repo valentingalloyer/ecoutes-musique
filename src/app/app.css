@@ -14,7 +14,7 @@ h1 {
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 nav {
@@ -30,6 +30,6 @@ nav a {
 }
 
 nav a.actif {
-  border-color: var(--accent);
-  font-weight: 600;
+  border-color: currentColor;
+  font-weight: 800;
 }

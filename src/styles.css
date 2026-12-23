@@ -1,15 +1,34 @@
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+
 :root {
   color-scheme: light dark;
-  --accent: light-dark(#6d28d9, #b79cf7);
-  --fond-doux: light-dark(#f5f0ff, #241c36);
-  --bordure: light-dark(#d9d5e0, #45404f);
-  --erreur: light-dark(#b3261e, #ffb4ab);
-  font-family: system-ui, sans-serif;
+  --fond: light-dark(#c6d4f3, #1a1526);
+  --accent: light-dark(#1a1526, #c6d4f3);
+  --corail: #ff6a3d;
+  --fond-doux: light-dark(#dbe4f8, #2a2340);
+  --bordure: light-dark(#626e99, #7c779c);
+  --erreur: light-dark(#97180f, #ffb4ab);
+  background: var(--fond);
+  color: var(--accent);
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   line-height: 1.5;
 }
 
 body {
   margin: 0;
+}
+
+h2 {
+  margin: 1rem 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
 main {
@@ -25,11 +44,12 @@ a {
 button {
   min-height: 2.75rem;
   padding: 0 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 0.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 1.375rem;
   background: transparent;
   color: var(--accent);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -55,7 +75,7 @@ button:disabled {
 
 .bascule [aria-pressed='true'] {
   background: var(--accent);
-  color: Canvas;
+  color: var(--fond);
 }
 
 /* Lu par les lecteurs d'écran, invisible à l'écran. */
@@ -75,26 +95,36 @@ button:disabled {
 
 .classement li {
   display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--bordure);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.625rem;
+  padding: 0.25rem 0;
+  box-sizing: border-box;
 }
 
 .classement .rang {
   min-width: 2rem;
-  color: var(--accent);
-  font-weight: 600;
-  text-align: right;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .classement .nom {
   flex: 1;
   min-width: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
+.classement a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 .classement .valeur {
+  font-size: 1.05rem;
+  font-weight: 600;
   text-align: right;
   white-space: nowrap;
 }
@@ -106,7 +136,8 @@ button:disabled {
 
 .classement small {
   display: block;
-  opacity: 0.75;
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
 .chiffres {
@@ -121,7 +152,7 @@ button:disabled {
 
 .chiffres dd {
   margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-size: 2rem;
+  font-weight: 800;
   line-height: 1.2;
 }

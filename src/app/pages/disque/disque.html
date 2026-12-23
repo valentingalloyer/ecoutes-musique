@@ -1,0 +1,18 @@
+<svg viewBox="0 0 340 340" aria-hidden="true">
+  <circle class="vinyle" cx="170" cy="170" r="170" />
+  @for (s of sillons(); track $index) {
+    <circle class="creux" cx="170" cy="170" [attr.r]="s.rayon" />
+    <circle
+      class="sillon"
+      cx="170"
+      cy="170"
+      transform="rotate(-90 170 170)"
+      [attr.r]="s.rayon"
+      [attr.stroke-width]="s.epaisseur"
+      [attr.stroke-dasharray]="s.trace"
+    />
+  }
+  <circle class="etiquette" cx="170" cy="170" r="64" />
+  <text x="170" y="170" font-size="28" font-weight="800">{{ centre() }}</text>
+  <text x="170" y="192" font-size="16" font-weight="500">{{ legende() }}</text>
+</svg>

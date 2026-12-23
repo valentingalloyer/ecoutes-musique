@@ -5,32 +5,48 @@
 } @else if (tops(); as t) {
   <app-filtres />
 
-  <p class="total" aria-live="polite">
-    <strong>{{ t.ecoutes | number }}</strong> {{ t.ecoutes > 1 ? 'écoutes' : 'écoute' }}
-    @if (t.dureeMs) {
-      · <strong>{{ formaterDuree(t.dureeMs) }}</strong>
-    }
-  </p>
+  <div class="scene">
+    <div>
+      @if (sillons().length) {
+        <app-disque
+          [valeurs]="sillons()"
+          [centre]="(t.ecoutes | number)!"
+          [legende]="t.ecoutes > 1 ? 'écoutes' : 'écoute'"
+        />
+      }
+      <p class="total" aria-live="polite">
+        <strong>{{ t.ecoutes | number }}</strong> {{ t.ecoutes > 1 ? 'écoutes' : 'écoute' }}
+        @if (t.dureeMs) {
+          en <strong>{{ formaterDuree(t.dureeMs) }}</strong>
+        }
+        @if (sillons().length) {
+          <br />Le sillon extérieur est votre n° 1.
+        }
+      </p>
+    </div>
 
-  <div class="bascule" role="group" aria-label="Type de classement">
-    @for (c of categories; track c.id) {
-      <button
-        type="button"
-        [attr.aria-pressed]="categorie() === c.id"
-        (click)="categorie.set(c.id)"
-      >
-        {{ c.nom }}
-      </button>
-    }
+    <div>
+      <div class="bascule" role="group" aria-label="Type de classement">
+        @for (c of categories; track c.id) {
+          <button
+            type="button"
+            [attr.aria-pressed]="categorie() === c.id"
+            (click)="categorie.set(c.id)"
+          >
+            {{ c.nom }}
+          </button>
+        }
+      </div>
+
+      <app-classement [lignes]="t[categorie()]">
+        @if (t.ecoutes) {
+          YouTube Music ne fournit pas les albums.
+        } @else {
+          Aucune écoute sur cette période.
+        }
+      </app-classement>
+    </div>
   </div>
-
-  <app-classement [lignes]="t[categorie()]">
-    @if (t.ecoutes) {
-      YouTube Music ne fournit pas les albums.
-    } @else {
-      Aucune écoute sur cette période.
-    }
-  </app-classement>
 } @else {
   <p>Chargement de vos écoutes…</p>
 }
