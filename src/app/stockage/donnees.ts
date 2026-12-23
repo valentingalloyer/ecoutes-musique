@@ -1,6 +1,12 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { calculerPeriode, etendue, type ChoixPeriode } from '../calculs/periode';
-import { lireRattachements, type Rattachements } from '../calculs/rattachements';
+import {
+  lireRattachements,
+  nomCompte,
+  rattacher,
+  type Rattachements,
+} from '../calculs/rattachements';
+import { trouverVariantes } from '../calculs/variantes';
 import type { Ecoute } from '../modele/ecoute';
 import { lireEcoutes } from './stockage';
 
@@ -32,11 +38,24 @@ function lireSeuil(): number {
 /** Écoutes chargées en mémoire et filtres, communs à toutes les pages. */
 @Injectable({ providedIn: 'root' })
 export class Donnees {
-  /** `null` tant que les écoutes ne sont pas chargées. */
+  /**
+   * `null` tant que les écoutes ne sont pas chargées. Chaque artiste y a une seule écriture ;
+   * les écoutes enregistrées gardent la leur.
+   */
   readonly ecoutes = signal<readonly Ecoute[] | null>(null);
   readonly erreur = signal(false);
   readonly seuilSecondes = signal(lireSeuil());
-  readonly rattachements = signal(lireRattachements(lireReglage(CLE_RATTACHEMENTS)));
+  private readonly variantes = signal<ReadonlyMap<string, string>>(new Map());
+  private readonly rattachementsChoisis = signal(lireRattachements(lireReglage(CLE_RATTACHEMENTS)));
+  /** L'écriture retenue peut changer après un import : les noms choisis la suivent. */
+  readonly rattachements = computed(() => {
+    const variantes = this.variantes();
+    let suite: Rattachements = new Map();
+    for (const [groupe, artiste] of this.rattachementsChoisis()) {
+      suite = rattacher(suite, nomCompte(groupe, variantes), nomCompte(artiste, variantes));
+    }
+    return suite;
+  });
   readonly choixPeriode = signal<ChoixPeriode>({ type: 'tout', du: '', au: '' });
 
   readonly etendue = computed(() => etendue(this.ecoutes() ?? []));
@@ -48,7 +67,14 @@ export class Donnees {
     if (this.ecoutes()) return;
     this.erreur.set(false);
     try {
-      this.ecoutes.set(await lireEcoutes());
+      const ecoutes = await lireEcoutes();
+      const variantes = trouverVariantes(ecoutes);
+      this.variantes.set(variantes);
+      this.ecoutes.set(
+        ecoutes.map((e) =>
+          variantes.has(e.artiste) ? { ...e, artiste: nomCompte(e.artiste, variantes) } : e,
+        ),
+      );
     } catch {
       this.erreur.set(true);
     }
@@ -66,7 +92,7 @@ export class Donnees {
   }
 
   changerRattachements(rattachements: Rattachements): void {
-    this.rattachements.set(rattachements);
+    this.rattachementsChoisis.set(rattachements);
     ecrireReglage(CLE_RATTACHEMENTS, JSON.stringify([...rattachements]));
   }
 }
