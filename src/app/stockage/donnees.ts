@@ -3,7 +3,7 @@ import { calculerPeriode, etendue, type ChoixPeriode } from '../calculs/periode'
 import {
   lireRattachements,
   nomCompte,
-  rattacher,
+  renommer,
   type Rattachements,
 } from '../calculs/rattachements';
 import { trouverVariantes } from '../calculs/variantes';
@@ -11,6 +11,7 @@ import type { Ecoute } from '../modele/ecoute';
 import { lireEcoutes } from './stockage';
 
 const CLE_SEUIL = 'seuil-secondes';
+const CLE_FUSIONS = 'fusions';
 const CLE_RATTACHEMENTS = 'rattachements';
 const SEUIL_DEFAUT = 30;
 
@@ -38,23 +39,28 @@ function lireSeuil(): number {
 /** Écoutes chargées en mémoire et filtres, communs à toutes les pages. */
 @Injectable({ providedIn: 'root' })
 export class Donnees {
-  /**
-   * `null` tant que les écoutes ne sont pas chargées. Chaque artiste y a une seule écriture ;
-   * les écoutes enregistrées gardent la leur.
-   */
-  readonly ecoutes = signal<readonly Ecoute[] | null>(null);
+  /** Telles qu'enregistrées. `null` tant qu'elles ne sont pas chargées. */
+  private readonly lues = signal<readonly Ecoute[] | null>(null);
   readonly erreur = signal(false);
   readonly seuilSecondes = signal(lireSeuil());
-  private readonly variantes = signal<ReadonlyMap<string, string>>(new Map());
+  private readonly variantes = computed(() => trouverVariantes(this.lues() ?? []));
+  private readonly fusionsChoisies = signal(lireRattachements(lireReglage(CLE_FUSIONS)));
   private readonly rattachementsChoisis = signal(lireRattachements(lireReglage(CLE_RATTACHEMENTS)));
   /** L'écriture retenue peut changer après un import : les noms choisis la suivent. */
-  readonly rattachements = computed(() => {
+  readonly fusions = computed(() => renommer(this.fusionsChoisies(), this.variantes()));
+  readonly rattachements = computed(() =>
+    renommer(renommer(this.rattachementsChoisis(), this.variantes()), this.fusions()),
+  );
+  /** `null` tant qu'elles ne sont pas chargées. Chaque artiste y a un seul nom. */
+  readonly ecoutes = computed<readonly Ecoute[] | null>(() => {
+    const lues = this.lues();
+    if (!lues) return null;
     const variantes = this.variantes();
-    let suite: Rattachements = new Map();
-    for (const [groupe, artiste] of this.rattachementsChoisis()) {
-      suite = rattacher(suite, nomCompte(groupe, variantes), nomCompte(artiste, variantes));
-    }
-    return suite;
+    const fusions = this.fusions();
+    return lues.map((e) => {
+      const artiste = nomCompte(nomCompte(e.artiste, variantes), fusions);
+      return artiste === e.artiste ? e : { ...e, artiste };
+    });
   });
   readonly choixPeriode = signal<ChoixPeriode>({ type: 'tout', du: '', au: '' });
 
@@ -64,17 +70,10 @@ export class Donnees {
   );
 
   async charger(): Promise<void> {
-    if (this.ecoutes()) return;
+    if (this.lues()) return;
     this.erreur.set(false);
     try {
-      const ecoutes = await lireEcoutes();
-      const variantes = trouverVariantes(ecoutes);
-      this.variantes.set(variantes);
-      this.ecoutes.set(
-        ecoutes.map((e) =>
-          variantes.has(e.artiste) ? { ...e, artiste: nomCompte(e.artiste, variantes) } : e,
-        ),
-      );
+      this.lues.set(await lireEcoutes());
     } catch {
       this.erreur.set(true);
     }
@@ -82,13 +81,18 @@ export class Donnees {
 
   /** À appeler quand les écoutes enregistrées changent. */
   invalider(): void {
-    this.ecoutes.set(null);
+    this.lues.set(null);
     this.choixPeriode.set({ type: 'tout', du: '', au: '' });
   }
 
   changerSeuil(secondes: number): void {
     this.seuilSecondes.set(secondes);
     ecrireReglage(CLE_SEUIL, String(secondes));
+  }
+
+  changerFusions(fusions: Rattachements): void {
+    this.fusionsChoisies.set(fusions);
+    ecrireReglage(CLE_FUSIONS, JSON.stringify([...fusions]));
   }
 
   changerRattachements(rattachements: Rattachements): void {

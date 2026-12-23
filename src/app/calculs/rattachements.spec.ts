@@ -1,6 +1,6 @@
 import { ecouteTest } from './ecoute-test';
 import { calculerOublies } from './oublies';
-import { detacher, lireRattachements, rattacher } from './rattachements';
+import { detacher, lireRattachements, rattacher, renommer } from './rattachements';
 import { calculerTops } from './tops';
 
 const TOUT = { du: -Infinity, au: Infinity };
@@ -27,6 +27,14 @@ describe('rattachements', () => {
     for (const abime of [null, '', '{', '{}', '3', 'null']) {
       expect(lireRattachements(abime).size).toBe(0);
     }
+  });
+
+  it('suit les noms fusionnés', () => {
+    const fusion = rattacher(aucun, 'Solo Officiel', 'Solo');
+    expect([...renommer(rattacher(aucun, 'Duo', 'Solo Officiel'), fusion)]).toEqual([
+      ['Duo', 'Solo'],
+    ]);
+    expect([...renommer(rattacher(aucun, 'Solo Officiel', 'Solo'), fusion)]).toEqual([]);
   });
 
   it('additionne les artistes, mais garde le vrai nom des titres et albums', () => {

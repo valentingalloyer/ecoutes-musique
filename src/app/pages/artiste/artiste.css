@@ -28,10 +28,21 @@ app-disque {
 
 .groupes li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
   padding: 0.25rem 0;
+}
+
+.groupes span {
+  flex: 1 1 10rem;
+  overflow-wrap: anywhere;
+}
+
+.groupes div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 form {

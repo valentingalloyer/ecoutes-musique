@@ -5,18 +5,39 @@
     >Tous les tops</a
   >
 </p>
-<h2>{{ artiste() }}</h2>
+<h2 #titre tabindex="-1">{{ artiste() }}</h2>
 
 @if (donnees.erreur()) {
   <p>Vos écoutes n'ont pas pu être lues. Rechargez la page.</p>
 } @else if (tops(); as t) {
-  @if (groupes().length) {
-    <ul class="groupes" aria-label="Groupes rattachés">
+  @if (groupes().length || fusions().length) {
+    <ul class="groupes" aria-label="Réunis avec cet artiste">
       @for (groupe of groupes(); track groupe) {
         <li>
           <span>Avec {{ groupe }}</span>
-          <button type="button" [attr.aria-label]="'Détacher ' + groupe" (click)="detacher(groupe)">
-            Détacher
+          <div>
+            <button
+              type="button"
+              [attr.aria-label]="'Fusionner ' + groupe"
+              (click)="fusionner(groupe, artiste())"
+            >
+              Fusionner
+            </button>
+            <button
+              type="button"
+              [attr.aria-label]="'Détacher ' + groupe"
+              (click)="detacher(groupe)"
+            >
+              Détacher
+            </button>
+          </div>
+        </li>
+      }
+      @for (f of fusions(); track f.nom) {
+        <li>
+          <span>Avec {{ f.nom }}, sous le nom {{ f.garde }}</span>
+          <button type="button" [attr.aria-label]="'Séparer ' + f.nom" (click)="separer(f.nom)">
+            Séparer
           </button>
         </li>
       }
@@ -62,14 +83,19 @@
   }
 
   @if (rattachable()) {
-    <h3>Rattacher à un autre artiste</h3>
+    <h3>Réunir avec un autre artiste</h3>
     <p>
-      Les écoutes de {{ artiste() }} compteront pour l'artiste choisi, dans les tops et les artistes
-      oubliés. Vous pourrez revenir en arrière depuis sa fiche.
+      <strong>Rattacher</strong> : les écoutes de {{ artiste() }} comptent pour l'artiste choisi,
+      dans les tops et les artistes oubliés. Ses titres gardent leur nom. Utile pour un groupe.
     </p>
-    <form (submit)="rattacher($event, champ)">
+    <p>
+      <strong>Fusionner</strong> : c'est le même artiste. Le nom {{ artiste() }} disparaît, et tout
+      passe sous le nom choisi, titres et albums compris.
+    </p>
+    <p>Vous pourrez revenir en arrière depuis la fiche de l'artiste choisi.</p>
+    <form (submit)="$event.preventDefault(); rattacher(artiste(), choisir(champ))">
       <label>
-        Compte comme
+        Artiste choisi
         <input
           #champ
           type="text"
@@ -85,6 +111,7 @@
         }
       </datalist>
       <button type="submit">Rattacher</button>
+      <button type="button" (click)="fusionner(artiste(), choisir(champ))">Fusionner</button>
     </form>
     <p id="erreur-artiste" class="erreur" role="alert">{{ erreur() }}</p>
   }

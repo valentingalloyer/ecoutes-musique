@@ -1,4 +1,7 @@
-/** Groupe → artiste pour lequel il compte. Un artiste cible n'est jamais lui-même rattaché. */
+/**
+ * Groupe → artiste pour lequel il compte. Un artiste cible n'est jamais lui-même rattaché.
+ * Les fusions ont la même forme : nom abandonné → nom gardé.
+ */
 export type Rattachements = ReadonlyMap<string, string>;
 
 /** Nom sous lequel compter un artiste. */
@@ -25,7 +28,16 @@ export function detacher(rattachements: Rattachements, groupe: string): Rattache
   return suite;
 }
 
-/** Relit les rattachements enregistrés, en ignorant tout contenu inattendu. */
+/** Refait les liens avec les noms actuels. Entre deux noms devenus identiques, le lien disparaît. */
+export function renommer(liens: Rattachements, noms: ReadonlyMap<string, string>): Rattachements {
+  let suite: Rattachements = new Map();
+  for (const [groupe, artiste] of liens) {
+    suite = rattacher(suite, nomCompte(groupe, noms), nomCompte(artiste, noms));
+  }
+  return suite;
+}
+
+/** Relit les rattachements ou les fusions enregistrés, en ignorant tout contenu inattendu. */
 export function lireRattachements(json: string | null): Rattachements {
   let resultat: Rattachements = new Map();
   try {

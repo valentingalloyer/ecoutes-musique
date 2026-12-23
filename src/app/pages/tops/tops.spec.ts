@@ -1,7 +1,9 @@
+import 'fake-indexeddb/auto';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ecouteTest } from '../../calculs/ecoute-test';
 import { Donnees } from '../../stockage/donnees';
+import { ajouterEcoutes, effacerEcoutes } from '../../stockage/stockage';
 import { TopsPage } from './tops';
 
 describe('Copier mon résumé', () => {
@@ -10,7 +12,9 @@ describe('Copier mon résumé', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const donnees = TestBed.inject(Donnees);
-    donnees.ecoutes.set([ecouteTest()]);
+    await effacerEcoutes();
+    await ajouterEcoutes([ecouteTest()]);
+    await donnees.charger();
     const fixture = TestBed.createComponent(TopsPage);
     const page = fixture.nativeElement as HTMLElement;
     const etat = async () => {
