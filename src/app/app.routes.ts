@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { Router, Routes } from '@angular/router';
+import { type ActivatedRouteSnapshot, Router, Routes } from '@angular/router';
 import { Artiste } from './pages/artiste/artiste';
 import { Import } from './pages/import/import';
 import { Obsessions } from './pages/obsessions/obsessions';
@@ -19,11 +19,31 @@ async function avecEcoutes() {
 }
 
 export const routes: Routes = [
-  { path: 'import', component: Import },
-  { path: 'tops', component: TopsPage, canActivate: [avecEcoutes] },
-  { path: 'artiste/:nom', component: Artiste, canActivate: [avecEcoutes] },
-  { path: 'temps', component: Temps, canActivate: [avecEcoutes] },
-  { path: 'obsessions', component: Obsessions, canActivate: [avecEcoutes] },
-  { path: 'oublies', component: OubliesPage, canActivate: [avecEcoutes] },
+  { path: 'import', title: 'Import – Écoutes musique', component: Import },
+  {
+    path: 'tops',
+    title: 'Tops – Écoutes musique',
+    component: TopsPage,
+    canActivate: [avecEcoutes],
+  },
+  {
+    path: 'artiste/:nom',
+    title: (page: ActivatedRouteSnapshot) => `${page.params['nom']} – Écoutes musique`,
+    component: Artiste,
+    canActivate: [avecEcoutes],
+  },
+  { path: 'temps', title: 'Temps – Écoutes musique', component: Temps, canActivate: [avecEcoutes] },
+  {
+    path: 'obsessions',
+    title: 'Obsessions – Écoutes musique',
+    component: Obsessions,
+    canActivate: [avecEcoutes],
+  },
+  {
+    path: 'oublies',
+    title: 'Oubliés – Écoutes musique',
+    component: OubliesPage,
+    canActivate: [avecEcoutes],
+  },
   { path: '**', redirectTo: 'tops' },
 ];

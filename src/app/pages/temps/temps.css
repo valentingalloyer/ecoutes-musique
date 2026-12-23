@@ -44,11 +44,17 @@ ol {
   opacity: 0.8;
 }
 
+.barres {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 0.75rem;
+}
+
 .barres li {
   display: grid;
-  grid-template-columns: 8.5rem 1fr 4.5rem;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 0.5rem;
   padding: 0.2rem 0;
 }
 

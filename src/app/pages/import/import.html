@@ -61,8 +61,10 @@
         Ce sont des données fictives : elles disparaîtront dès votre premier import.
       }
     </p>
-    <p><a routerLink="/tops">Voir mes tops</a></p>
-    <button type="button" [disabled]="enCours()" (click)="toutEffacer()">Tout effacer</button>
+    <div class="actions">
+      <a class="principal" routerLink="/tops">Voir mes tops</a>
+      <button type="button" [disabled]="enCours()" (click)="toutEffacer()">Tout effacer</button>
+    </div>
   } @else {
     <p>
       Pas encore d'export ?

@@ -151,6 +151,8 @@ button:disabled {
 }
 
 .classement a {
+  /* Au moins 24 px de haut, pour le doigt. */
+  display: inline-block;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
